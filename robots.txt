@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://learnmax.co.uk/sitemap.xml
