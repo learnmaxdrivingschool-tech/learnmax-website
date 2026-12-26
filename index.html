@@ -732,7 +732,7 @@
             <li><span class="num">2</span><div><strong>Add your details</strong><span>Calendly asks for your phone number and pickup address — the location is shown as “Pickup from your address”.</span></div></li>
             <li><span class="num">3</span><div><strong>Get confirmed</strong><span>Calendly reserves your 2-hour lesson and confirms it on screen and by email. No payment is taken online — LearnMax confirms payment details before your lesson.</span></div></li>
           </ol>
-          <p class="calendly-note">Calendly books a <strong style="color:#fff">2-hour lesson (£72 pay as you go)</strong>. <strong style="color:#fff">Better value:</strong> a 5 or 10-hour package is £35/hour instead of £36/hour — save £5 or £10. For a package, a 1-hour lesson, test-day car hire or <a href="/milton-keynes" style="color:#fff;font-weight:800">Manual lessons in Milton Keynes (MK1–MK14) with Amal Francis Xavier</a>, WhatsApp Bonjean and he’ll arrange it. Please give at least 24 hours’ notice to cancel or rearrange a booked lesson — a late-cancellation fee may apply.</p>
+          <p class="calendly-note">Calendly books a <strong style="color:#fff">2-hour lesson (£72 pay as you go)</strong>. <strong style="color:#fff">Better value:</strong> a 5 or 10-hour package is £35/hour instead of £36/hour — save £5 or £10. For a package, a 1-hour lesson, test-day car hire or <a href="/milton-keynes" style="color:#fff;font-weight:800">Manual lessons in Milton Keynes (MK1–MK14) with Amal Francis Xavier</a>, WhatsApp Amal on 07832 729222 for Milton Keynes, or WhatsApp Bonjean for Watford/Pinner packages and test-day car hire. Please give at least 24 hours’ notice to cancel or rearrange a booked lesson — a late-cancellation fee may apply.</p>
           <div class="hero-ctas">
             <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener">WhatsApp Bonjean first</a>
             <a class="btn btn-ghost" href="#calendly" rel="noopener">Open Calendly</a>
@@ -946,7 +946,7 @@
         </article>
         <article class="area-card area-card-wide" id="milton-keynes">
           <h3>Manual driving lessons in Milton Keynes</h3>
-          <p>In Milton Keynes, LearnMax teaches <strong>manual lessons only</strong>, covering postcodes <strong>MK1 to MK14</strong>, with pickup from home, work or college. Individual lessons are <strong>£37/hour</strong>; packages are <strong>£35/hour</strong> — our advice is to choose a package and save <strong>£10 on 5 hours</strong> (£175 instead of £185) or <strong>£20 on 10 hours</strong> (£350 instead of £370). Lesson times are subject to the booking calendar — WhatsApp Bonjean for other times, and he’ll confirm pickup and payment details before your lesson; no payment is taken online.</p>
+          <p>In Milton Keynes, LearnMax teaches <strong>manual lessons only</strong>, covering postcodes <strong>MK1 to MK14</strong>, with pickup from home, work or college. Individual lessons are <strong>£37/hour</strong>; packages are <strong>£35/hour</strong> — our advice is to choose a package and save <strong>£10 on 5 hours</strong> (£175 instead of £185) or <strong>£20 on 10 hours</strong> (£350 instead of £370). Lesson times are subject to the booking calendar — WhatsApp Amal on 07832 729222 for other times, and Amal will confirm pickup and payment details before your lesson; no payment is taken online.</p>
           <div class="postcode-row" aria-label="Milton Keynes coverage postcodes">
             <span class="postcode">MK1–MK14</span><span class="postcode">Manual only</span><span class="postcode">£37/hour · packages £35/hour</span>
           </div>
@@ -1282,7 +1282,7 @@
     var mk = outward.match(/^MK(\d{1,2})$/);
     if (mk && parseInt(mk[1], 10) >= 1 && parseInt(mk[1], 10) <= 14) {
       show("good", "<strong>Yes — " + outward + " is covered for manual lessons in Milton Keynes.</strong> LearnMax teaches manual only in MK1–MK14: individual lessons £37/hour, packages £35/hour (save £10 on 5 hours or £20 on 10 hours). Pickup is confirmed with Bonjean before you book." +
-        waBtn("WhatsApp Bonjean", "Hi Bonjean, my postcode is " + pretty + ". I'd like manual driving lessons in Milton Keynes.") +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/447832729222?text=' + encodeURIComponent("Hi Amal, my postcode is " + pretty + ". I'd like manual driving lessons in Milton Keynes.") + '">WhatsApp Amal</a>' +
         '<a class="btn btn-outline" href="/milton-keynes">Milton Keynes lessons</a> <a class="btn btn-navy" href="https://calendly.com/learnmaxdrivingschool/learnmax-milton-keynes-manual-lesson-2-hours" target="_blank" rel="noopener">Book a 2-hour Milton Keynes lesson</a> <a class="btn btn-red" href="https://calendly.com/learnmaxdrivingschool/learnmax-milton-keynes-manual-first-lesson" target="_blank" rel="noopener">First lesson in Milton Keynes? Choose 1 or 2 hours</a>');
       return;
     }
