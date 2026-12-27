@@ -1,0 +1,36 @@
+name: SEO schema fix
+on:
+  push:
+    paths: ['.github/workflows/seo-audit.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,json
+          for r,d,fs in os.walk('.'):
+           if '.git' in r or '.github' in r: continue
+           for f in fs:
+            if not f.endswith('.html'): continue
+            p=os.path.join(r,f); s=open(p).read(); o=s
+            s=s.replace('"@type": "DrivingSchool"','"@type": ["LocalBusiness", "EducationalOrganization"]')
+            s=s.replace('"makesOffer"','"hasOfferCatalog"')
+            s=re.sub(r'https://learnmax\.co\.uk/(watford|pinner|milton-keynes|privacy)#',r'https://learnmax.co.uk/\1/#',s)
+            s=s.replace('https://learnmax.co.uk/#drivingschool','https://learnmax.co.uk/#business')
+            s=s.replace('additionalType','additionalType')
+            if s!=o:
+             open(p,'w').write(s); print('fixed',p)
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(b)
+            assert '"DrivingSchool"' not in s and 'makesOffer' not in s
+          print('sizes',{p:os.path.getsize(p) for p in ['index.html','watford/index.html','pinner/index.html','milton-keynes/index.html','privacy/index.html']})
+          print('assets',[(f,os.path.getsize('assets/'+f)) for f in sorted(os.listdir('assets'))])
+          PY
+      - run: |
+          rm .github/workflows/seo-audit.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -m 'Fix LocalBusiness schema type and offer catalog' && git push
