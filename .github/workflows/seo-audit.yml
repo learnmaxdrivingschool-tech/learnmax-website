@@ -1,47 +1,214 @@
-name: SEO audit
+name: SEO fix
 on:
   workflow_dispatch:
   push:
     paths: ['.github/workflows/seo-audit.yml']
+permissions:
+  contents: write
 jobs:
-  audit:
+  fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit
+      - run: pip install -q pillow
+      - name: Fix SEO
         run: |
           python3 - <<'PY'
-          import os,re,json,base64,struct
-          from collections import Counter
-          for root,dirs,files in os.walk('.'):
-           if '.git' in root: continue
-           for f in sorted(files):
-            p=os.path.join(root,f)[2:]
-            if f.endswith(('.html','.xml','.txt')):
-             s=open(p,encoding='utf-8',errors='replace').read()
-             print('\n==',p,len(s))
-             if not f.endswith('.html'): print(s[:2000]); continue
-             for pat in [r'<title>.*?</title>',r'<meta name="description"[^>]*>',r'<link rel="canonical"[^>]*>',r'<meta name="robots"[^>]*>',r'<meta property="og:[^>]*>',r'<meta name="twitter:[^>]*>',r'<h1[^>]*>.*?</h1>']:
-              for m in re.findall(pat,s,re.S|re.I): print(' ',re.sub(r'\s+',' ',m)[:400])
-             print(' icon links:',[m[:120] for m in re.findall(r'<link[^>]*rel="(?:icon|apple-touch-icon|shortcut icon)"[^>]*>',s)])
-             imgs=re.findall(r'<img\b[^>]*>',s,re.I)
-             print(' imgs',len(imgs))
-             for t in imgs:
-              attrs=dict(re.findall(r'(\w[\w-]*)="([^"]*)"',t))
-              src=attrs.get('src','')
-              print('  IMG',attrs.get('alt'),attrs.get('width'),attrs.get('height'),attrs.get('loading'),attrs.get('fetchpriority'),attrs.get('class'),src[:60],len(src))
-             for m in re.finditer(r'data:image/(\w+);base64,([A-Za-z0-9+/=]+)',s):
-              raw=base64.b64decode(m.group(2)); dim=''
-              if raw[:8]==b'\x89PNG\r\n\x1a\n': dim=struct.unpack('>II',raw[16:24])
-              print('  DATA',m.group(1),len(raw),dim)
-             for i,b in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)):
-              dups=[]
-              def hook(pairs):
-               ks=[k for k,v in pairs]; dups += [k for k,c in Counter(ks).items() if c>1]; return dict(pairs)
-              try:
-               d=json.loads(b,object_pairs_hook=hook); print('  SCHEMA',i,'dups',dups,json.dumps(d)[:2500])
-              except Exception as e: print('  SCHEMA ERR',i,e,b[:500])
-             links=sorted(set(re.findall(r'href="([^"]+)"',s)))
-             print(' links',[x[:100] for x in links if not x.startswith('data:')])
-             print(' scripts',[x[:160] for x in re.findall(r'<script[^>]*src="[^"]+"[^>]*>',s)])
+          import os,re,json,base64,hashlib,html
+          from io import BytesIO
+          from PIL import Image
+          SITE='https://learnmax.co.uk'
+          PAGES={'index.html':'/','watford/index.html':'/watford/','pinner/index.html':'/pinner/','milton-keynes/index.html':'/milton-keynes/','privacy/index.html':'/privacy/'}
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '.git' in r or '.github' in r: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(r,f)[2:])
+          src={p:open(p,encoding='utf-8').read() for p in files}
+          print('before',{p:len(s) for p,s in src.items()})
+          os.makedirs('assets',exist_ok=True)
+          altname={}
+          for s in src.values():
+           for t in re.findall(r'<img\b[^>]*>',s,re.I):
+            a=dict(re.findall(r'([\w-]+)="([^"]*)"',t))
+            if a.get('src','').startswith('data:image') and a.get('alt'):
+             altname[a['src']]=re.sub(r'[^a-z0-9]+','-',a['alt'].lower()).strip('-')[:60]
+          iconuri=None
+          for s in src.values():
+           m=re.search(r'<link[^>]*rel="(?:icon|apple-touch-icon)"[^>]*href="(data:image[^"]+)"',s) or re.search(r'<link[^>]*href="(data:image[^"]+)"[^>]*rel="(?:icon|apple-touch-icon)"',s)
+           if m: iconuri=m.group(1); break
+          assets={}; pil={}
+          def save_img(uri):
+           if uri in assets: return assets[uri]
+           raw=base64.b64decode(uri.split(',',1)[1]); im=Image.open(BytesIO(raw)); im.load(); pil[uri]=im.copy()
+           h=hashlib.sha1(raw).hexdigest()[:8]; name=altname.get(uri,'image')+'-'+h
+           alpha=im.mode in ('RGBA','LA') or 'transparency' in im.info
+           opaque=True
+           if alpha:
+            try: opaque=im.convert('RGBA').getchannel('A').getextrema()[0]>250
+            except Exception: opaque=False
+           out=im.copy(); out.thumbnail((1600,1600))
+           if alpha and not opaque:
+            path='assets/'+name+'.png'; out.save(path,optimize=True)
+           else:
+            path='assets/'+name+'.jpg'; out.convert('RGB').save(path,quality=82,optimize=True,progressive=True)
+           assets[uri]=('/'+path,out.size[0],out.size[1],os.path.getsize(path))
+           print('asset',path,out.size,os.path.getsize(path),'from',len(raw))
+           return assets[uri]
+          for s in src.values():
+           for uri in re.findall(r'data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+',s): save_img(uri)
+          def og_crop(page,out):
+           cand=[]
+           for t in re.findall(r'<img\b[^>]*>',src[page],re.I):
+            a=dict(re.findall(r'([\w-]+)="([^"]*)"',t))
+            if a.get('src') in pil and 'logo' not in a.get('alt','').lower(): cand.append(a['src'])
+           uri=max(cand,key=lambda u:pil[u].size[0]*pil[u].size[1])
+           im=pil[uri].convert('RGB'); w,h=im.size; target=1200/630
+           if w/h>target:
+            nw=int(h*target); im=im.crop(((w-nw)//2,0,(w-nw)//2+nw,h))
+           else:
+            nh=int(w/target); im=im.crop((0,(h-nh)//2,w,(h-nh)//2+nh))
+           im.resize((1200,630)).save(out,quality=85,optimize=True,progressive=True)
+           print('og',out,os.path.getsize(out),'src',assets[uri])
+           return uri
+          hero={}
+          hero['index.html']=og_crop('index.html','assets/og-image.jpg')
+          hero['milton-keynes/index.html']=og_crop('milton-keynes/index.html','assets/og-image-milton-keynes.jpg')
+          for p in ('watford/index.html','pinner/index.html'):
+           cand=[dict(re.findall(r'([\w-]+)="([^"]*)"',t)) for t in re.findall(r'<img\b[^>]*>',src[p],re.I)]
+           cand=[a['src'] for a in cand if a.get('src') in pil and 'logo' not in a.get('alt','').lower()]
+           if cand: hero[p]=max(cand,key=lambda u:pil[u].size[0]*pil[u].size[1])
+          if iconuri and iconuri in pil:
+           ic=pil[iconuri].convert('RGBA')
+           ic.resize((192,192)).save('favicon.png',optimize=True)
+           ic.resize((180,180)).save('apple-touch-icon.png',optimize=True)
+           ic.save('favicon.ico',sizes=[(16,16),(32,32),(48,48)])
+           print('favicon from',ic.size)
+          logo='/favicon.png'
+          for s in src.values():
+           for t in re.findall(r'<img\b[^>]*>',s,re.I):
+            a=dict(re.findall(r'([\w-]+)="([^"]*)"',t))
+            if 'logo' in a.get('alt','').lower() and a.get('src') in assets: logo=assets[a['src']][0]
+          def slash(s):
+           s=re.sub(r'https://learnmax\.co\.uk/(watford|pinner|milton-keynes|privacy)(?=["\'<\s])',r'https://learnmax.co.uk/\1/',s)
+           s=re.sub(r'href="(/?(?:watford|pinner|milton-keynes|privacy))(?=["#?])',r'href="\1/',s)
+           s=re.sub(r'href="(\.\./(?:watford|pinner|milton-keynes|privacy))(?=["#?])',r'href="\1/',s)
+           return s
+          def set_meta(s,attr,key,val):
+           tag=f'<meta {attr}="{key}" content="{html.escape(val,quote=True)}">'
+           pat=r'<meta[^>]*'+attr+r'="'+re.escape(key)+r'"[^>]*>'
+           return re.sub(pat,tag,s,count=1) if re.search(pat,s) else s.replace('</head>',tag+'\n</head>',1)
+          def get_meta(s,key):
+           m=re.search(r'<meta[^>]*(?:name|property)="'+re.escape(key)+r'"[^>]*content="([^"]*)"',s) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*(?:name|property)="'+re.escape(key)+r'"',s)
+           return html.unescape(m.group(1)) if m else ''
+          def hook(pairs):
+           d={}
+           for k,v in pairs:
+            if k in d: d[k]=d[k]+[v] if isinstance(d[k],list) else [d[k],v]
+            else: d[k]=v
+           return d
+          def walk(x,page):
+           if isinstance(x,str):
+            x=slash(x)
+            if page=='watford/index.html': x=x.replace('within 10 miles','within 7 miles').replace('Within 10 miles','Within 7 miles')
+            x=x.replace(SITE+'/assets/automatic-driving-lessons-watford-pinner.jpg',SITE+'/assets/og-image.jpg')
+            x=x.replace(SITE+'/assets/manual-driving-lessons-milton-keynes.jpg',SITE+'/assets/og-image-milton-keynes.jpg')
+            return x
+           if isinstance(x,list): return [walk(i,page) for i in x]
+           if isinstance(x,dict):
+            x={k:walk(v,page) for k,v in x.items()}
+            t=x.get('@type')
+            if t in ('DrivingSchool','LocalBusiness'):
+             url=SITE+PAGES.get(page,'/'); x['@id']=url+'#business'; x['url']=url
+             x['image']=SITE+('/assets/og-image-milton-keynes.jpg' if page=='milton-keynes/index.html' else '/assets/og-image.jpg')
+             x['logo']=SITE+logo
+             if isinstance(x.get('telephone'),str) and x['telephone'].startswith('0'): x['telephone']='+44'+x['telephone'][1:].replace(' ','')
+             if isinstance(x.get('address'),dict): x['address'].setdefault('addressCountry','GB')
+             x.setdefault('priceRange','\u00a3\u00a3')
+             ar=x.get('aggregateRating')
+             if isinstance(ar,dict) and not (ar.get('ratingCount') or ar.get('reviewCount')): del x['aggregateRating']
+             areas=x.get('areaServed',[]); areas=areas if isinstance(areas,list) else [areas]
+             names=[a.get('name') if isinstance(a,dict) else a for a in areas]
+             want={'index.html':['Watford','Pinner','Milton Keynes'],'milton-keynes/index.html':['Milton Keynes'],'watford/index.html':['Watford'],'pinner/index.html':['Pinner']}.get(page,[])
+             for n in want:
+              if n not in names: areas.append({'@type':'City','name':n})
+             radius={'watford/index.html':11265,'pinner/index.html':8047}.get(page)
+             if radius:
+              circles=[a for a in areas if isinstance(a,dict) and a.get('@type')=='GeoCircle']
+              if circles:
+               for c in circles: c['geoRadius']=radius
+              elif isinstance(x.get('geo'),dict): areas.append({'@type':'GeoCircle','geoMidpoint':x['geo'],'geoRadius':radius})
+             x['areaServed']=areas
+            if t=='GeoCircle' and page in ('watford/index.html','pinner/index.html'):
+             x['geoRadius']=11265 if page.startswith('watford') else 8047
+            if t=='Offer':
+             x.setdefault('priceCurrency','GBP'); x.setdefault('availability','https://schema.org/InStock')
+            return x
+           return x
+          for p in files:
+           s=src[p]
+           def img_repl(m):
+            t=m.group(0); a=dict(re.findall(r'([\w-]+)="([^"]*)"',t))
+            if a.get('src') in assets:
+             path,w,h,_=assets[a['src']]; a['src']=path; a['width']=str(w); a['height']=str(h)
+            a['decoding']='async'
+            if hero.get(p) and a.get('src')==assets[hero[p]][0]:
+             a['loading']='eager'; a['fetchpriority']='high'
+            elif 'logo' in a.get('alt','').lower(): a['loading']='eager'
+            else: a['loading']='lazy'
+            return '<img '+' '.join(f'{k}="{html.escape(v,quote=True)}"' for k,v in a.items())+'>'
+           s=re.sub(r'<img\b[^>]*>',img_repl,s,flags=re.I)
+           for uri,(path,w,h,_) in assets.items(): s=s.replace(uri,path)
+           s=slash(s)
+           s=s.replace('/assets/automatic-driving-lessons-watford-pinner.jpg','/assets/og-image.jpg')
+           s=s.replace('/assets/manual-driving-lessons-milton-keynes.jpg','/assets/og-image-milton-keynes.jpg')
+           if p=='index.html':
+            s=re.sub(r'(<h1[^>]*>.*?)Watford\s*&(?:amp;)?\s*Pinner',r'\1Watford, Pinner &amp; Milton Keynes',s,count=1,flags=re.S|re.I)
+           if p=='watford/index.html': s=re.sub(r'<title>.*?</title>','<title>Automatic Driving Lessons in Watford (Within 7 Miles) | LearnMax</title>',s,count=1,flags=re.S)
+           if p=='pinner/index.html': s=re.sub(r'<title>.*?</title>','<title>Automatic Driving Lessons in Pinner (Within 5 Miles) | LearnMax</title>',s,count=1,flags=re.S)
+           if p in PAGES:
+            if p=='privacy/index.html' and not get_meta(s,'description'):
+             s=set_meta(s,'name','description','LearnMax Driving School terms and conditions, privacy policy and cookie information for driving lessons in Watford, Pinner and Milton Keynes.')
+            title=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S).group(1)).strip()
+            desc=get_meta(s,'description'); url=SITE+PAGES[p]
+            ogimg=SITE+('/assets/og-image-milton-keynes.jpg' if p=='milton-keynes/index.html' else '/assets/og-image.jpg')
+            s=re.sub(r'<link[^>]*rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',s,count=1) if 'rel="canonical"' in s else s.replace('</head>',f'<link rel="canonical" href="{url}">\n</head>',1)
+            for k,v in [('og:type','website'),('og:site_name','LearnMax Driving School'),('og:locale','en_GB'),('og:title',title),('og:description',desc),('og:url',url),('og:image',ogimg),('og:image:type','image/jpeg'),('og:image:width','1200'),('og:image:height','630'),('og:image:alt',title)]: s=set_meta(s,'property',k,v)
+            for k,v in [('twitter:card','summary_large_image'),('twitter:title',title),('twitter:description',desc),('twitter:image',ogimg),('twitter:image:alt',title)]: s=set_meta(s,'name',k,v)
+           if p=='404.html':
+            s=re.sub(r'<link[^>]*rel="canonical"[^>]*>','',s); s=set_meta(s,'name','robots','noindex, follow')
+           s=re.sub(r'<link[^>]*rel="(?:icon|apple-touch-icon|shortcut icon)"[^>]*>\s*','',s)
+           icons='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+           if hero.get(p): icons+=f'<link rel="preload" as="image" href="{assets[hero[p]][0]}" fetchpriority="high">\n'
+           s=s.replace('</head>',icons+'</head>',1)
+           def schema_repl(m):
+            d=walk(json.loads(m.group(1),object_pairs_hook=hook),p)
+            return '<script type="application/ld+json">\n'+json.dumps(d,indent=2,ensure_ascii=False)+'\n</script>'
+           s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema_repl,s,flags=re.S)
+           open(p,'w',encoding='utf-8').write(s); print('after',p,len(s))
+          urls=[('/', '1.0'),('/watford/','0.9'),('/pinner/','0.9'),('/milton-keynes/','0.9'),('/privacy/','0.3')]
+          sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>\n' for u,pr in urls)+'</urlset>\n'
+          open('sitemap.xml','w').write(sm)
+          robots=open('robots.txt').read() if os.path.exists('robots.txt') else 'User-agent: *\nAllow: /\n'
+          if 'Sitemap:' not in robots: robots=robots.rstrip()+'\nSitemap: '+SITE+'/sitemap.xml\n'
+          open('robots.txt','w').write(robots)
+          for p in PAGES:
+           s=open(p).read(); assert 'data:image' not in s,p; assert f'rel="canonical" href="{SITE}{PAGES[p]}"' in s,p
+           assert 'og:image" content="'+SITE+'/assets/og-image' in s,p
+           for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(b)
+           for t in re.findall(r'<img\b[^>]*>',s): assert 'width=' in t and 'height=' in t and 'loading=' in t,(p,t[:200])
+          assert '/book' not in open('sitemap.xml').read()
+          assert 'Milton Keynes' in re.search(r'<h1[^>]*>.*?</h1>',open('index.html').read(),re.S).group(0)
+          assert '"geoRadius": 11265' in open('watford/index.html').read()
+          assert os.path.getsize('assets/og-image.jpg')>1000 and os.path.getsize('favicon.ico')>100
+          print('ALL CHECKS PASSED')
           PY
+      - name: Commit
+        run: |
+          rm .github/workflows/seo-audit.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Fix SEO: sitemap, canonicals, og-image, favicon, LocalBusiness schema, titles/meta/H1, image speed and CLS'
+          git push
