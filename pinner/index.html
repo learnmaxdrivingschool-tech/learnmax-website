@@ -1284,3 +1284,5 @@
 <script>(function(){document.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();var m=t.match(/ — £\d+$/);if(/^Open (the )?Calendly/i.test(t)||/^Open booking/i.test(t)||t==='Book on Calendly')a.textContent='Book lesson on Calendly'+(m?m[0]:'');else if(a.href.indexOf('calendly.com')<0&&/ — £7[24]$/.test(t))a.textContent=t.replace(/ — £7[24]$/,'');});})();</script>
 
 <script>(function(){document.querySelectorAll('a').forEach(function(a){if(/^WhatsApp or the enquiry form/.test(a.textContent.trim())){a.textContent='WhatsApp or the enquiry form';a.href='https://wa.me/447828968834';}});})();</script>
+
+<script>(function(){document.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();if(/^Book on Calendly/.test(t))a.textContent=t.replace(/^Book on Calendly/,'Book lesson on Calendly');});})();</script>
