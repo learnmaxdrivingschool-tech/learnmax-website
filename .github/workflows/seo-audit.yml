@@ -1,0 +1,47 @@
+name: SEO audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/seo-audit.yml']
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - <<'PY'
+          import os,re,json,base64,struct
+          from collections import Counter
+          for root,dirs,files in os.walk('.'):
+           if '.git' in root: continue
+           for f in sorted(files):
+            p=os.path.join(root,f)[2:]
+            if f.endswith(('.html','.xml','.txt')):
+             s=open(p,encoding='utf-8',errors='replace').read()
+             print('\n==',p,len(s))
+             if not f.endswith('.html'): print(s[:2000]); continue
+             for pat in [r'<title>.*?</title>',r'<meta name="description"[^>]*>',r'<link rel="canonical"[^>]*>',r'<meta name="robots"[^>]*>',r'<meta property="og:[^>]*>',r'<meta name="twitter:[^>]*>',r'<h1[^>]*>.*?</h1>']:
+              for m in re.findall(pat,s,re.S|re.I): print(' ',re.sub(r'\s+',' ',m)[:400])
+             print(' icon links:',[m[:120] for m in re.findall(r'<link[^>]*rel="(?:icon|apple-touch-icon|shortcut icon)"[^>]*>',s)])
+             imgs=re.findall(r'<img\b[^>]*>',s,re.I)
+             print(' imgs',len(imgs))
+             for t in imgs:
+              attrs=dict(re.findall(r'(\w[\w-]*)="([^"]*)"',t))
+              src=attrs.get('src','')
+              print('  IMG',attrs.get('alt'),attrs.get('width'),attrs.get('height'),attrs.get('loading'),attrs.get('fetchpriority'),attrs.get('class'),src[:60],len(src))
+             for m in re.finditer(r'data:image/(\w+);base64,([A-Za-z0-9+/=]+)',s):
+              raw=base64.b64decode(m.group(2)); dim=''
+              if raw[:8]==b'\x89PNG\r\n\x1a\n': dim=struct.unpack('>II',raw[16:24])
+              print('  DATA',m.group(1),len(raw),dim)
+             for i,b in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)):
+              dups=[]
+              def hook(pairs):
+               ks=[k for k,v in pairs]; dups += [k for k,c in Counter(ks).items() if c>1]; return dict(pairs)
+              try:
+               d=json.loads(b,object_pairs_hook=hook); print('  SCHEMA',i,'dups',dups,json.dumps(d)[:2500])
+              except Exception as e: print('  SCHEMA ERR',i,e,b[:500])
+             links=sorted(set(re.findall(r'href="([^"]+)"',s)))
+             print(' links',[x[:100] for x in links if not x.startswith('data:')])
+             print(' scripts',[x[:160] for x in re.findall(r'<script[^>]*src="[^"]+"[^>]*>',s)])
+          PY
