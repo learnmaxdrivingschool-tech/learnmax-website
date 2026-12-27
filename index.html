@@ -39,7 +39,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "DrivingSchool",
+      "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://learnmax.co.uk/#business",
       "name": "LearnMax Driving School",
       "slogan": "Turning Learners into Drivers",
@@ -86,7 +86,7 @@
           "description": "Manual lessons only, postcodes MK1 to MK14"
         }
       ],
-      "makesOffer": {
+      "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Automatic driving lesson prices",
         "itemListElement": [
@@ -102,7 +102,7 @@
               "name": "Automatic driving lesson (1 hour)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford",
@@ -122,7 +122,7 @@
               "name": "Automatic driving lesson (2 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford",
@@ -142,7 +142,7 @@
               "name": "Automatic driving lessons block booking (5 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford",
@@ -162,7 +162,7 @@
               "name": "Automatic driving lessons block booking (10 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford",
@@ -182,7 +182,7 @@
               "name": "Driving test car hire",
               "serviceType": "Driving test car hire",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford",
@@ -202,7 +202,7 @@
               "name": "Manual driving lesson in Milton Keynes (1 hour)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -221,7 +221,7 @@
               "name": "Manual driving lessons package in Milton Keynes (5 hours at £35/hour)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -238,7 +238,7 @@
       "name": "LearnMax Driving School",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       }
     },
     {
@@ -252,7 +252,7 @@
         "@id": "https://learnmax.co.uk/#website"
       },
       "about": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       },
       "primaryImageOfPage": "https://learnmax.co.uk/assets/og-image.jpg"
     },

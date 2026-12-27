@@ -37,7 +37,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "DrivingSchool",
+      "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://learnmax.co.uk/pinner/#business",
       "name": "LearnMax Driving School",
       "slogan": "Turning Learners into Drivers",
@@ -73,7 +73,7 @@
           "description": "Pinner and surrounding areas within 5 miles of Pinner Driving Test Centre (HA5 2DZ), including Pinner village, Pinner Green and Hatch End"
         }
       ],
-      "makesOffer": {
+      "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Automatic driving lesson prices in Pinner",
         "itemListElement": [
@@ -83,13 +83,13 @@
             "price": "36",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/pinner#prices",
+            "url": "https://learnmax.co.uk/pinner/#prices",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lesson in Pinner (1 hour)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": "Within 5 miles of Pinner Driving Test Centre, 221 Tolcarne Drive, Pinner HA5 2DZ"
             }
@@ -100,13 +100,13 @@
             "price": "72",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/pinner#calendly",
+            "url": "https://learnmax.co.uk/pinner/#calendly",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lesson in Pinner (2 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": "Within 5 miles of Pinner Driving Test Centre, 221 Tolcarne Drive, Pinner HA5 2DZ"
             }
@@ -117,13 +117,13 @@
             "price": "175",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/pinner#prices",
+            "url": "https://learnmax.co.uk/pinner/#prices",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lessons block booking in Pinner (5 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": "Within 5 miles of Pinner Driving Test Centre, 221 Tolcarne Drive, Pinner HA5 2DZ"
             }
@@ -134,13 +134,13 @@
             "price": "350",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/pinner#prices",
+            "url": "https://learnmax.co.uk/pinner/#prices",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lessons block booking in Pinner (10 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": "Within 5 miles of Pinner Driving Test Centre, 221 Tolcarne Drive, Pinner HA5 2DZ"
             }
@@ -151,13 +151,13 @@
             "price": "130",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/pinner#test-preparation",
+            "url": "https://learnmax.co.uk/pinner/#test-preparation",
             "itemOffered": {
               "@type": "Service",
               "name": "Driving test car hire",
               "serviceType": "Driving test car hire",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": "Within 5 miles of Pinner Driving Test Centre, 221 Tolcarne Drive, Pinner HA5 2DZ"
             }
@@ -172,12 +172,12 @@
       "name": "LearnMax Driving School",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://learnmax.co.uk/pinner#webpage",
+      "@id": "https://learnmax.co.uk/pinner/#webpage",
       "url": "https://learnmax.co.uk/pinner/",
       "name": "Automatic Driving Lessons in Pinner & Within 5 Miles | LearnMax",
       "description": "Automatic driving lessons within 5 miles of Pinner Driving Test Centre (221 Tolcarne Drive, HA5 2DZ) with DVSA-approved instructor Bonjean. Recommended packages £35/hour (individual £36/hour), rated 5.0 on Google. WhatsApp 07828 968834.",
@@ -186,16 +186,16 @@
         "@id": "https://learnmax.co.uk/#website"
       },
       "about": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       },
       "primaryImageOfPage": "https://learnmax.co.uk/assets/automatic-driving-lessons-pinner.jpg",
       "breadcrumb": {
-        "@id": "https://learnmax.co.uk/pinner#breadcrumb"
+        "@id": "https://learnmax.co.uk/pinner/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://learnmax.co.uk/pinner#breadcrumb",
+      "@id": "https://learnmax.co.uk/pinner/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -213,7 +213,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://learnmax.co.uk/pinner#faq",
+      "@id": "https://learnmax.co.uk/pinner/#faq",
       "mainEntity": [
         {
           "@type": "Question",

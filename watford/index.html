@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "DrivingSchool",
+      "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://learnmax.co.uk/watford/#business",
       "name": "LearnMax Driving School",
       "slogan": "Turning Learners into Drivers",
@@ -80,7 +80,7 @@
           "name": "Watford"
         }
       ],
-      "makesOffer": {
+      "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Automatic driving lesson prices in Watford",
         "itemListElement": [
@@ -90,13 +90,13 @@
             "price": "36",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/watford#book",
+            "url": "https://learnmax.co.uk/watford/#book",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lesson in Watford (1 hour)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford"
@@ -109,13 +109,13 @@
             "price": "72",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/watford#calendly",
+            "url": "https://learnmax.co.uk/watford/#calendly",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lesson in Watford (2 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford"
@@ -128,13 +128,13 @@
             "price": "175",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/watford#packages",
+            "url": "https://learnmax.co.uk/watford/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lessons block booking in Watford (5 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford"
@@ -147,13 +147,13 @@
             "price": "350",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/watford#packages",
+            "url": "https://learnmax.co.uk/watford/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Automatic driving lessons block booking in Watford (10 hours)",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford"
@@ -166,13 +166,13 @@
             "price": "130",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/watford#packages",
+            "url": "https://learnmax.co.uk/watford/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Driving test car hire in Watford including 1 hour of training before the test",
               "serviceType": "Automatic driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Watford"
@@ -189,12 +189,12 @@
       "name": "LearnMax Driving School",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://learnmax.co.uk/watford#webpage",
+      "@id": "https://learnmax.co.uk/watford/#webpage",
       "url": "https://learnmax.co.uk/watford/",
       "name": "Automatic Driving Lessons in Watford | LearnMax",
       "description": "Automatic driving lessons within 7 miles of Watford Driving Test Centre (WD25 8HU) with LearnMax. £36/hour single lessons, best-value packages £35/hour (save £5–£10), rated 5.0 on Google. WhatsApp 07828 968834.",
@@ -203,16 +203,16 @@
         "@id": "https://learnmax.co.uk/#website"
       },
       "about": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       },
       "primaryImageOfPage": "https://learnmax.co.uk/assets/automatic-driving-lessons-watford.jpg",
       "breadcrumb": {
-        "@id": "https://learnmax.co.uk/watford#breadcrumb"
+        "@id": "https://learnmax.co.uk/watford/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://learnmax.co.uk/watford#breadcrumb",
+      "@id": "https://learnmax.co.uk/watford/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -230,7 +230,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://learnmax.co.uk/watford#faq",
+      "@id": "https://learnmax.co.uk/watford/#faq",
       "mainEntity": [
         {
           "@type": "Question",

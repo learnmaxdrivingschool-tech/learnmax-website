@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "DrivingSchool",
+      "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://learnmax.co.uk/milton-keynes/#business",
       "name": "LearnMax Driving School",
       "slogan": "Turning Learners into Drivers",
@@ -87,7 +87,7 @@
           "description": "Milton Keynes postcodes MK1, MK2, MK3, MK4, MK5, MK6, MK7, MK8, MK9, MK10, MK11, MK12, MK13 and MK14"
         }
       ],
-      "makesOffer": {
+      "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Manual driving lesson prices in Milton Keynes",
         "itemListElement": [
@@ -97,13 +97,13 @@
             "price": "37",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes#packages",
+            "url": "https://learnmax.co.uk/milton-keynes/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Manual driving lesson in Milton Keynes (1 hour)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -116,13 +116,13 @@
             "price": "74",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes#calendly",
+            "url": "https://learnmax.co.uk/milton-keynes/#calendly",
             "itemOffered": {
               "@type": "Service",
               "name": "Manual driving lesson in Milton Keynes (2 hours)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -135,13 +135,13 @@
             "price": "175",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes#packages",
+            "url": "https://learnmax.co.uk/milton-keynes/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Manual driving lessons package in Milton Keynes (5 hours)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -154,13 +154,13 @@
             "price": "350",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes#packages",
+            "url": "https://learnmax.co.uk/milton-keynes/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Manual driving lessons package in Milton Keynes (10 hours)",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -173,13 +173,13 @@
             "price": "130",
             "priceCurrency": "GBP",
             "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes#packages",
+            "url": "https://learnmax.co.uk/milton-keynes/#packages",
             "itemOffered": {
               "@type": "Service",
               "name": "Driving test car hire in Milton Keynes including 1 hour of training before the test",
               "serviceType": "Manual driving lessons",
               "provider": {
-                "@id": "https://learnmax.co.uk/#drivingschool"
+                "@id": "https://learnmax.co.uk/#business"
               },
               "areaServed": [
                 "Milton Keynes"
@@ -196,12 +196,12 @@
       "name": "LearnMax Driving School",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://learnmax.co.uk/milton-keynes#webpage",
+      "@id": "https://learnmax.co.uk/milton-keynes/#webpage",
       "url": "https://learnmax.co.uk/milton-keynes/",
       "name": "Manual Driving Lessons in Milton Keynes | LearnMax",
       "description": "Learn with Amal Francis Xavier at LearnMax — manual driving lessons in Milton Keynes MK1–MK14. Best-value packages £35/hour, single lessons £37/hour, rated 5.0 on Google. WhatsApp 07832 729222.",
@@ -210,16 +210,16 @@
         "@id": "https://learnmax.co.uk/#website"
       },
       "about": {
-        "@id": "https://learnmax.co.uk/#drivingschool"
+        "@id": "https://learnmax.co.uk/#business"
       },
       "primaryImageOfPage": "https://learnmax.co.uk/assets/og-image-milton-keynes.jpg",
       "breadcrumb": {
-        "@id": "https://learnmax.co.uk/milton-keynes#breadcrumb"
+        "@id": "https://learnmax.co.uk/milton-keynes/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://learnmax.co.uk/milton-keynes#breadcrumb",
+      "@id": "https://learnmax.co.uk/milton-keynes/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -237,7 +237,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://learnmax.co.uk/milton-keynes#faq",
+      "@id": "https://learnmax.co.uk/milton-keynes/#faq",
       "mainEntity": [
         {
           "@type": "Question",
