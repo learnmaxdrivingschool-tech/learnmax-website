@@ -1504,3 +1504,6 @@
 <script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0];if(p&&p.textContent.indexOf('test-route knowledge')===-1)p.textContent+=' Bonjean shares practical test-route knowledge — the kinds of roads, junctions and roundabouts commonly used around the Watford test centre — so you can practise the skills test day demands, without relying on memorising an exact route.';})();</script>
 
 <script>(function(){var h=document.querySelector('.hero')||document.querySelector('main');if(!h)return;h.querySelectorAll('a,span,li').forEach(function(e){var t=e.textContent.trim();if(t.length<70&&e.children.length<=1&&!/Manual lessons only/i.test(t)&&/^(Within \d+ miles of .+ test centre|.*MK1[–-]MK14.*)$/i.test(t))e.remove();});var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/\s*·?\s*MK1[–-]MK14/g,'').replace(/Within \d+ miles of [^·]+test centre\s*·?/gi,'');}})();</script>
+
+<script>(function(){var h=document.querySelector('.hero');if(!h)return;h.querySelectorAll('a,span,li').forEach(function(e){if(!e.textContent.trim())e.remove();});})();</script>
+</script>
