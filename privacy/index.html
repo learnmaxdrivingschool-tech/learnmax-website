@@ -231,7 +231,7 @@
       <div class="area">
         <span class="tag">Automatic</span>
         <h3>Watford</h3>
-        <p>Automatic driving lessons within 10 miles of Watford Driving Test Centre (WD25 8HU).</p>
+        <p>Automatic driving lessons within 7 miles of Watford Driving Test Centre (WD25 8HU).</p>
       </div>
       <div class="area">
         <span class="tag">Automatic</span>
@@ -393,3 +393,5 @@
 <script>(function(){document.querySelectorAll('li').forEach(function(li){if(li.textContent.indexOf('Use of a LearnMax car')>-1)li.innerHTML='<strong>Driving test car hire is £130</strong> and includes 1 hour of practice/training before the test, your instructor taking you to the test centre, and use of the dual-control, insured LearnMax car for the practical driving test.';});document.querySelectorAll('h2,h3').forEach(function(h){if(h.textContent.indexOf('Complaints')>-1&&h.nextElementSibling&&h.nextElementSibling.textContent.indexOf('07832')<0)h.nextElementSibling.insertAdjacentHTML('beforeend',' For Milton Keynes lessons, contact Amal Francis Xavier on <a href="tel:+447832729222">07832 729222</a> or <a href="https://wa.me/447832729222">WhatsApp Amal</a>.');});})();</script>
 
 <script>(function(){function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;return .2126*(+m[0]/255)+.7152*(+m[1]/255)+.0722*(+m[2]/255);}function bg(e){while(e){var s=getComputedStyle(e);var c=s.backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;if(s.backgroundImage&&s.backgroundImage!=='none')return 'rgb(0,0,0)';e=e.parentElement;}return 'rgb(255,255,255)';}document.querySelectorAll('body *').forEach(function(e){var has=false;e.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())has=true;});if(!has)return;if(lum(bg(e))>.4)return;var m=getComputedStyle(e).color.match(/\d+/g);if(!m)return;var r=+m[0],g=+m[1],b=+m[2];if(Math.min(r,g,b)>130&&Math.max(r,g,b)-Math.min(r,g,b)<50)e.style.setProperty('color','#ffffff','important');});})();</script>
+
+<script>(function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName))continue;if(/\b10(\s*-?\s*miles?)\b/i.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\b10(\s*-?\s*miles?)\b/gi,'7$1');}}fix();})();</script>
