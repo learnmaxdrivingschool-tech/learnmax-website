@@ -1454,3 +1454,5 @@
 <script>(function(){if(document.querySelector('.lm-hero-stars'))return;var h=document.querySelector('main h1')||document.querySelector('h1');if(!h)return;var p=document.createElement('p');p.className='lm-hero-stars';p.textContent='⭐⭐⭐⭐⭐ 5-star Google reviews';p.style.cssText='font-size:20px;font-weight:800;margin:12px 0;color:'+getComputedStyle(h).color;h.insertAdjacentElement('afterend',p);})();</script>
 
 <script>(function(){document.querySelectorAll('#mk-hero-review-note,#mk-amal-review-note,#mk-review-note').forEach(function(e){e.textContent='⭐⭐⭐⭐⭐ 5-star Google reviews are for Bonjean.';});})();</script>
+
+<script>(function(){document.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();var m=t.match(/ — £\d+$/);if(/^Open (the )?Calendly/i.test(t)||/^Open booking/i.test(t)||t==='Book on Calendly')a.textContent='Book lesson on Calendly'+(m?m[0]:'');else if(a.href.indexOf('calendly.com')<0&&/ — £7[24]$/.test(t))a.textContent=t.replace(/ — £7[24]$/,'');});})();</script>
