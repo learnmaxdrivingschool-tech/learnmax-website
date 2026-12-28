@@ -2,7 +2,7 @@
 // HTML/pages: always try the network first (never stale prices or wording);
 // cached copy is used ONLY if the network fails (offline).
 // Icons/manifest: cache-first. Everything else (Calendly, WhatsApp, fonts): untouched.
-const CACHE = 'learnmax-v12';
+const CACHE = 'learnmax-v13';
 const CORE = ['/offline.html', '/manifest.webmanifest', '/favicon.png', '/apple-touch-icon.png', '/icon-512.svg', '/icon-maskable-512.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
