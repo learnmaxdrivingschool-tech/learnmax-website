@@ -735,14 +735,16 @@
   }
 
   /* Package value advice */
-  .value-advice{display:flex; gap:14px; align-items:flex-start; max-width:580px; margin-top:20px;
-    background:#fff; color:#17171a; border-radius:14px; padding:16px 18px;
+  .value-advice{display:flex; flex-wrap:wrap; gap:10px 12px; align-items:flex-start;
+    box-sizing:border-box; width:calc(100% - 8px); max-width:540px; margin:16px 4px 0;
+    background:#fff; color:#17171a; border-radius:14px; padding:13px 14px; overflow:hidden;
     box-shadow:0 14px 34px rgba(0,0,0,.32)}
-  .value-advice .save-badge{flex:none; background:var(--green); color:#fff; border-radius:12px;
+  .value-advice .save-badge{flex:0 0 auto; box-sizing:border-box; max-width:100%;
+    background:var(--green); color:#fff; border-radius:12px; white-space:nowrap;
     font-family:"Archivo",sans-serif; font-weight:900; line-height:1.05; text-align:center;
-    padding:10px 12px; font-size:1.05rem}
-  .value-advice .save-badge small{display:block; font-size:.88rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-top:3px}
-  .value-advice p{margin:0; font-size:.98rem}
+    padding:8px 11px; font-size:1rem}
+  .value-advice .save-badge small{display:block; font-size:.78rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; margin-top:3px; white-space:nowrap}
+  .value-advice p{margin:0; flex:1 1 210px; min-width:0; font-size:.93rem; line-height:1.42; overflow-wrap:break-word}
   .value-advice strong{font-family:"Archivo",sans-serif}
   .value-advice a{color:var(--red-dark); font-weight:800; text-underline-offset:3px}
   .package-hint{margin-top:16px; background:#e7f7ee; color:#14532d; border-radius:12px;
