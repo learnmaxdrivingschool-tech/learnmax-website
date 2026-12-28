@@ -441,12 +441,26 @@
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% center}
   .hero::after{content:""; position:absolute; inset:0;
     background:linear-gradient(90deg, rgba(12,12,14,.94) 0%, rgba(12,12,14,.86) 46%, rgba(12,12,14,.35) 78%, rgba(12,12,14,.15) 100%)}
+  /* Animated road centre-line dashes behind hero wording (CSS only) */
+  .hero::before{content:""; position:absolute; left:-10%; right:-10%; bottom:9%; height:7px; z-index:1;
+    transform:rotate(-3deg); pointer-events:none; opacity:.55;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 38px, transparent 38px 72px);
+    background-size:72px 100%; background-repeat:repeat-x;
+    filter:drop-shadow(0 0 6px rgba(255,64,72,.55));
+    animation:lm-road-dashes 2.8s linear infinite}
+  @keyframes lm-road-dashes{from{background-position-x:0}to{background-position-x:-72px}}
+  @media (prefers-reduced-motion: reduce){.hero::before{animation:none} a.pill{transition:none}}
+
   .hero-in{position:relative; z-index:2; padding:64px 0 56px; max-width:660px}
   .hero .areas{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
-  .pill{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.95rem;
-    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4);
-    padding:6px 13px; border-radius:999px}
-  .pill .dot{width:8px;height:8px;border-radius:50%;background:#37d67a}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.95rem; color:#141416;
+    background:linear-gradient(135deg,#ffffff 0%,#fff3f3 55%,#ffd9dc 100%);
+    border:2px solid #ff5961; padding:6px 14px; border-radius:999px;
+    box-shadow:0 4px 14px rgba(217,35,46,.35), inset 0 1px 0 #fff}
+  a.pill{transition:transform .18s ease, box-shadow .18s ease}
+  a.pill:hover,a.pill:focus-visible{transform:translateY(-2px); box-shadow:0 8px 20px rgba(217,35,46,.45), inset 0 1px 0 #fff}
+  .pill .dot{width:9px;height:9px;flex:none;border-radius:50%;background:#1faa59;box-shadow:0 0 0 3px rgba(31,170,89,.22)}
+  .pill .pill-sub{color:#c8102e; font-weight:900; white-space:nowrap}
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.7rem); font-weight:900; letter-spacing:-.02em}
   .hero h1 .hl{color:#ff4048}
   .hero p.lead{font-size:1.16rem; margin:18px 0 0; color:#ececee; max-width:34em}
@@ -861,9 +875,9 @@
     <div class="wrap">
       <div class="hero-in">
         <div class="areas">
-          <a class="pill" href="/watford/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Watford</span> · automatic</a>
-          <a class="pill" href="/pinner/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Pinner</span> · automatic</a>
-          <a class="pill" href="/milton-keynes/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Milton Keynes</span> · manual MK1–MK14</a>
+          <a class="pill" href="/watford/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Watford</span> <span class="pill-sub">· automatic</span></a>
+          <a class="pill" href="/pinner/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Pinner</span> <span class="pill-sub">· automatic</span></a>
+          <a class="pill" href="/milton-keynes/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Milton Keynes</span> <span class="pill-sub">· manual MK1–MK14</span></a>
         </div>
         <h1>Automatic driving lessons in <span class="hl">Watford &amp; Pinner</span>, manual lessons in <span class="hl">Milton Keynes</span></h1>
         <p class="lead">Welcome to LearnMax Driving School. We don’t just teach you to pass a test — we build the skill, confidence and knowledge you need to drive safely for life. Our fully qualified, DVSA-approved instructors bring expert test-route knowledge of their local areas, so you practise the routes and junctions you’re likely to meet on test day and feel properly prepared. Our client-centred teaching is built around you: your goals, your learning style, and your pace. You’ll understand the road, make good decisions, and grow in confidence lesson by lesson, with a clear progress plan and honest feedback after every drive. We offer automatic lessons in Watford and Pinner, and manual lessons in Milton Keynes.</p>
