@@ -1,7 +1,7 @@
 {
   "name": "LearnMax Driving School",
   "short_name": "LearnMax",
-  "description": "Automatic driving lessons in Watford (within 10 miles of the test centre) and Pinner with Bonjean; manual lessons in Milton Keynes MK1-MK14 with Amal Francis Xavier. Watford/Pinner packages £35/hour. Watford/Pinner first lesson 1 hour £36, then 2-hour lessons £72. Milton Keynes lessons 1.5 hours £55.",
+  "description": "Automatic driving lessons in Watford (within 10 miles of the test centre) and Pinner (within 6.5 miles of the test centre) with Bonjean; manual lessons in Milton Keynes MK1-MK14 with Amal Francis Xavier. Watford/Pinner packages £35/hour. Watford/Pinner first lesson 1 hour £36 or 2 hours £72, then 2-hour lessons only. Milton Keynes lessons 1.5 hours £55, no packages.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -44,7 +44,7 @@
     {
       "name": "Book Watford lesson",
       "short_name": "Watford",
-      "description": "Automatic lessons in Watford - first lesson 1 hour £36, then 2-hour lessons £72",
+      "description": "Automatic lessons in Watford - first lesson 1 hour £36 or 2 hours £72, then 2-hour lessons only",
       "url": "/watford/",
       "icons": [
         {
@@ -57,7 +57,7 @@
     {
       "name": "Book Pinner lesson",
       "short_name": "Pinner",
-      "description": "Automatic lessons in Pinner - first lesson 1 hour £36, then 2-hour lessons £72",
+      "description": "Automatic lessons in Pinner - first lesson 1 hour £36 or 2 hours £72, then 2-hour lessons only",
       "url": "/pinner/",
       "icons": [
         {
