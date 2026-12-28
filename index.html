@@ -424,26 +424,12 @@
   /* Hero */
   .hero{position:relative; color:var(--hero-ink); overflow:hidden; background:var(--navy)}
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% center}
-  .hero::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(90deg, rgba(12,12,14,.94) 0%, rgba(12,12,14,.86) 46%, rgba(12,12,14,.35) 78%, rgba(12,12,14,.15) 100%)}
-  /* Animated road centre-line dashes across the whole hero, behind the
+    /* Animated road centre-line dashes across the whole hero, behind the
      wording (CSS only). Four bright lanes so the movement is clearly
      visible behind the pills/headings, not just at the bottom edge.
      z-index:1 sits above the dark photo overlay (.hero::after) and
      below the text (.hero-in z-index:2). */
-  .hero::before{content:""; position:absolute; inset:-12% -6%; z-index:1;
-    transform:rotate(-3deg); pointer-events:none; opacity:.95;
-    background-image:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
-      repeating-linear-gradient(90deg, rgba(255,89,97,.95) 0 56px, transparent 56px 104px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 56px, transparent 56px 104px);
-    background-size:104px 11px,104px 7px,104px 11px,104px 9px;
-    background-position:0 14%,52px 38%,0 62%,52px 86%;
-    background-repeat:repeat-x;
-    filter:drop-shadow(0 0 8px rgba(255,64,72,.75));
-    animation:lm-road-dashes 1.8s linear infinite}
-  @keyframes lm-road-dashes{
+    @keyframes lm-road-dashes{
     from{background-position:0 14%,52px 38%,0 62%,52px 86%}
     to{background-position:-104px 14%,-52px 38%,-104px 62%,-52px 86%}}
   @media (prefers-reduced-motion: reduce){.hero::before{animation:none} a.pill{transition:none}}
@@ -494,8 +480,7 @@
   .rating-band .btn-reviews{margin-top:14px}
   @media (max-width:640px){
     .hero-in{padding:44px 0 40px}
-    .hero::after{background:linear-gradient(180deg, rgba(12,12,14,.88), rgba(12,12,14,.78))}
-    .hero-ctas .btn{flex:1 1 100%}
+        .hero-ctas .btn{flex:1 1 100%}
   }
 
   /* Enquiry */
@@ -864,6 +849,14 @@
     .hero .areas .pill{max-width:100%}
   }
 </style>
+<style>
+/* Readability: stronger font colour and weight, crisp letters */
+.hero h1,.hero h2,.hero h3,.hero p.lead,.hero .price-line,.hero .price-line .from,.hero .price-line .per,.hero .trust,.hero .hero-reviews-note{color:#ffffff!important;text-shadow:none!important}
+.hero h1 .hl{color:#ff5961!important;text-shadow:none!important}
+.hero p.lead{font-weight:700!important}.hero .price-line .from,.hero .price-line .per,.hero .trust{font-weight:800!important}.welcome-start p,.value-note,.lm-first-choice,.first-lesson-choice p{font-weight:600!important}
+.welcome-start,.value-note,.hero-advice,.value-advice,.lm-first-choice,.first-lesson-choice{text-shadow:none!important}
+.welcome-start,.welcome-start h2,.welcome-start p,.value-note,.value-note strong,.lm-first-choice,.lm-first-choice div,.first-lesson-choice,.first-lesson-choice h3,.first-lesson-choice p{color:#141416!important}
+</style>
 </head>
 <body>
 
@@ -944,7 +937,7 @@
       <div class="enquiry-top">
         <div>
           <h2>Ask about a lesson on WhatsApp</h2>
-          <p>WhatsApp is the fastest way to reach Bonjean — tap to chat now, or fill this in and we’ll open WhatsApp with your details ready to send. Prefer to pick a time yourself? <a href="#calendly" rel="noopener" style="font-weight:800;color:var(--teal)">Book a 2-hour lesson on Calendly</a> below. For <a href="/milton-keynes/" style="font-weight:800;color:var(--teal)">Manual lessons in Milton Keynes (MK1–MK14) with Amal Francis Xavier</a>, see the Milton Keynes page.</p>
+          <p>WhatsApp is the fastest way to reach Bonjean — tap to chat now, or fill this in and we’ll open WhatsApp with your details ready to send. Prefer to pick a time yourself? <a href="#calendly" rel="noopener" style="font-weight:800;color:var(--teal)">Book a Watford or Pinner lesson on Calendly</a> below. For <a href="/milton-keynes/" style="font-weight:800;color:var(--teal)">Manual lessons in Milton Keynes (MK1–MK14) with Amal Francis Xavier</a>, see the Milton Keynes page.</p>
         </div>
         <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="Chat to LearnMax on WhatsApp, 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> Chat on WhatsApp now</a>
       </div>
@@ -1013,8 +1006,8 @@
       </div>
       <div class="calendly-grid">
         <div class="calendly-info">
-          <h3>Watford &amp; Pinner: 2-hour automatic lesson</h3>
-          <p>Pick a time that suits you in Watford or Pinner. Lesson times are subject to the booking calendar — if you need another time, WhatsApp Bonjean. Your lesson location is <strong style="color:#fff">pickup from your address</strong>.</p>
+          <h3>Watford &amp; Pinner: first lesson 1 or 2 hours, then 2-hour lessons · Milton Keynes: 1.5-hour lessons only</h3>
+          <p>Pick a time that suits you in Watford, Pinner or Milton Keynes. In Watford and Pinner, your first lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only. Milton Keynes lessons are 1.5 hours only (£55). Lesson times are subject to the booking calendar — if you need another time, WhatsApp Bonjean. Your lesson location is <strong style="color:#fff">pickup from your address</strong>.</p>
           <ol class="calendly-steps">
             <li><span class="num">1</span><div><strong>Choose a date &amp; time</strong><span>Only available lesson times are shown.</span></div></li>
             <li><span class="num">2</span><div><strong>Add your details</strong><span>Calendly asks for your phone number and pickup address — the location is shown as “Pickup from your address”.</span></div></li>
@@ -1204,6 +1197,7 @@
             <li>Watford town centre, Cassiobury, Garston, Leavesden &amp; Bushey</li>
             <li>Pickup from home, work or college within the 10-mile radius</li>
             <li>Individual lessons £36/hour · <strong>packages £35/hour — save £5 on 5 hours, £10 on 10 hours</strong></li>
+            <li>First lesson in Watford: 1 hour (£36) or 2 hours (£72) — the same choice in Pinner; after that, 2-hour lessons only</li>
             <li>Book a 2-hour Watford lesson (£72) on Calendly, or WhatsApp Bonjean</li>
           </ul>
           <div class="area-ctas">
@@ -1224,6 +1218,7 @@
             <li>Pinner, Hatch End, Eastcote, Harrow, Northwood, Ruislip &amp; Stanmore</li>
             <li>Pickup from home, work or college within the 6.5-mile radius</li>
             <li>Individual lessons £36/hour · <strong>packages £35/hour — save £5 on 5 hours, £10 on 10 hours</strong></li>
+            <li>First lesson in Pinner: 1 hour (£36) or 2 hours (£72) — the same choice in Watford; after that, 2-hour lessons only</li>
             <li>Book a 2-hour Pinner lesson (£72) on Calendly, or WhatsApp Bonjean</li>
           </ul>
           <div class="area-ctas">
