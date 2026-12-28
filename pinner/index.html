@@ -441,17 +441,18 @@
   .price-line .from{font-weight:600; color:#d8d8dc}
   .price-line .amount{font-family:"Archivo",sans-serif; font-weight:900; font-size:2.5rem; line-height:1}
   .price-line .per{font-weight:600; color:#d8d8dc}
-  .hero-advice{box-sizing:border-box; width:calc(100% - 16px); margin:10px auto 0; max-width:32em;
+  .hero-advice{box-sizing:border-box; width:92%; margin:10px auto 0; max-width:30em;
     background:rgba(14,122,61,.28); overflow:hidden; overflow-wrap:break-word;
     border:1px solid rgba(55,214,122,.65); border-radius:13px; padding:10px 12px;
-    color:#f2fff6; font-weight:600; font-size:.92rem; line-height:1.4}
-  .hero-advice strong{font-family:"Archivo",sans-serif; color:#fff}
+    color:#f2fff6; font-weight:600; font-size:.95rem !important; line-height:1.4}
+  .hero-advice strong{font-family:"Archivo",sans-serif; color:#fff; font-size:1em !important}
   .value-advice{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; box-sizing:border-box;
     background:var(--black); color:#fff; border-radius:var(--radius);
-    padding:16px 18px; margin:0 8px 16px; box-shadow:inset 0 5px 0 var(--green)}
+    padding:14px 16px; width:92%; max-width:44em; margin:0 auto 16px; box-shadow:inset 0 5px 0 var(--green)}
   .value-advice .va-badge{font-family:"Archivo",sans-serif; font-weight:900;
     background:var(--green); color:#fff; padding:6px 12px; border-radius:999px; white-space:nowrap; max-width:100%; font-size:.95rem}
-  .value-advice p{margin:0; color:#ececee; flex:1 1 280px; min-width:0; font-size:.95rem; overflow-wrap:break-word}
+  .value-advice p{margin:0; color:#ececee; flex:1 1 260px; min-width:0; font-size:.95rem !important; line-height:1.45; overflow-wrap:break-word}
+  .value-advice p strong{font-size:1em !important}
   .value-advice strong{color:#fff}
   .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
   .hero-reviews{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:20px}
@@ -1517,7 +1518,32 @@
 
 })();
 </script>
-<style>.area-name{font-size:1.18em}</style><script>document.querySelectorAll('h1,h2,h3').forEach(function(h){var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){if(!/(Watford|Pinner|Milton Keynes)/.test(n.nodeValue))return;var frag=document.createDocumentFragment();n.nodeValue.split(/(Watford|Pinner|Milton Keynes)/g).forEach(function(p){if(/^(Watford|Pinner|Milton Keynes)$/.test(p)){var s=document.createElement('span');s.className='area-name';s.textContent=p;frag.appendChild(s);}else frag.appendChild(document.createTextNode(p));});n.parentNode.replaceChild(frag,n);});});</script><style>.reviews-bigger{font-weight:800!important}a.reviews-bigger,button.reviews-bigger{font-size:1.25em!important;line-height:1.25;padding-top:14px;padding-bottom:14px}h2.reviews-bigger{font-size:2.7rem!important;line-height:1.15}h3.reviews-bigger{font-size:1.6rem!important;line-height:1.2}</style><script>document.querySelectorAll('a,button,h2,h3').forEach(function(el){var t=el.textContent.trim();if(/Read our Google reviews|Read all.*reviews on Google|Google reviews from/.test(t))el.classList.add('reviews-bigger');});</script><style>body{padding-bottom:96px}html{scroll-padding-bottom:110px}nav a,header a{white-space:nowrap}@media(max-width:760px){body{padding-bottom:120px}}</style><script>(function(){var R=[['Bojean','Bonjean'],['9lessons','9 lessons'],['Learn Max Driving','LearnMax Driving'],['Get confirmed','LearnMax confirms'],['5.0 from 27 students','5.0 from 27 Google reviews']];function fix(n){if(n.nodeType==3){var t=n.nodeValue;R.forEach(function(r){t=t.split(r[0]).join(r[1])});n.nodeValue=t}else if(n.childNodes)n.childNodes.forEach(fix)}fix(document.body);document.querySelectorAll('a').forEach(function(a){var h=a.href||'',t=a.textContent.trim();if(/reviews/i.test(t)&&(!h||h.endsWith('#')))a.href='https://maps.app.goo.gl/7M1A2xX6hH8x9i1X8';if(h.includes('calendly.com')&&!/£/.test(t)){if(/first-lesson/.test(h))a.textContent=t+' — £36 for 1 hour · £72 for 2 hours';else if(/2-hours/.test(h))a.textContent=t+' — £72'}})})();</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body>
+<style>.area-name{font-size:1.18em}</style><script>document.querySelectorAll('h1,h2,h3').forEach(function(h){var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){if(!/(Watford|Pinner|Milton Keynes)/.test(n.nodeValue))return;var frag=document.createDocumentFragment();n.nodeValue.split(/(Watford|Pinner|Milton Keynes)/g).forEach(function(p){if(/^(Watford|Pinner|Milton Keynes)$/.test(p)){var s=document.createElement('span');s.className='area-name';s.textContent=p;frag.appendChild(s);}else frag.appendChild(document.createTextNode(p));});n.parentNode.replaceChild(frag,n);});});</script><style>.reviews-bigger{font-weight:800!important}a.reviews-bigger,button.reviews-bigger{font-size:1.25em!important;line-height:1.25;padding-top:14px;padding-bottom:14px}h2.reviews-bigger{font-size:2.7rem!important;line-height:1.15}h3.reviews-bigger{font-size:1.6rem!important;line-height:1.2}</style><script>document.querySelectorAll('a,button,h2,h3').forEach(function(el){var t=el.textContent.trim();if(/Read our Google reviews|Read all.*reviews on Google|Google reviews from/.test(t))el.classList.add('reviews-bigger');});</script><style>body{padding-bottom:96px}html{scroll-padding-bottom:110px}nav a,header a{white-space:nowrap}@media(max-width:760px){body{padding-bottom:120px}}</style><script>(function(){var R=[['Bojean','Bonjean'],['9lessons','9 lessons'],['Learn Max Driving','LearnMax Driving'],['Get confirmed','LearnMax confirms'],['5.0 from 27 students','5.0 from 27 Google reviews']];function fix(n){if(n.nodeType==3){var t=n.nodeValue;R.forEach(function(r){t=t.split(r[0]).join(r[1])});n.nodeValue=t}else if(n.childNodes)n.childNodes.forEach(fix)}fix(document.body);document.querySelectorAll('a').forEach(function(a){var h=a.href||'',t=a.textContent.trim();if(/reviews/i.test(t)&&(!h||h.endsWith('#')))a.href='https://maps.app.goo.gl/7M1A2xX6hH8x9i1X8';if(h.includes('calendly.com')&&!/£/.test(t)){if(/first-lesson/.test(h))a.textContent=t+' — £36 for 1 hour · £72 for 2 hours';else if(/2-hours/.test(h))a.textContent=t+' — £72'}})})();</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script><style>
+/* Readability: dark letters on light cards, less grey, slightly bigger.
+   Dark sections (hero, area cards, footer) keep white headings. */
+:root{--muted:#2e2e33}
+@media (prefers-color-scheme: dark){:root{--muted:#d9d9de}}
+body{font-size:17.5px}
+.welcome-start,.value-note,.lm-first-choice,.first-lesson-choice,.enquiry-card,.pack,.vs-card,.review,.step,.checker-card,.area,.price-card,.saving-chip,.calendly-direct,.calendly-fallback{background:#ffffff !important;color:#141416 !important}
+.welcome-start h1,.welcome-start h2,.welcome-start h3,.welcome-start p,.welcome-start li,
+.enquiry-card h1,.enquiry-card h2,.enquiry-card h3,.enquiry-card p,.enquiry-card label,
+.pack h1,.pack h2,.pack h3,.pack p,.pack li,.pack small,
+.vs-card h1,.vs-card h2,.vs-card h3,.vs-card p,.vs-card li,
+.review h1,.review h2,.review h3,.review p,.review li,.review small,.review figcaption,
+.step h1,.step h2,.step h3,.step p,.step li,
+.checker-card h1,.checker-card h2,.checker-card h3,.checker-card p,.checker-card li,
+.area h1,.area h2,.area h3,.area p,.area li,
+.price-card h1,.price-card h2,.price-card h3,.price-card p,.price-card li,
+.saving-chip h1,.saving-chip h2,.saving-chip h3,.saving-chip p,
+.calendly-direct h1,.calendly-direct h2,.calendly-direct h3,.calendly-direct p,
+.calendly-fallback p{color:#141416 !important}
+.welcome-start p,.enquiry-card p,.pack p,.vs-card p,.review p,.step p,.checker-card p,.area p,.price-card p{font-size:1.04rem;line-height:1.55}
+.welcome-start h2{font-size:1.35rem}
+.section-head p,details p,.why-list p,.profile-body>p,.checker p,.form-note{color:var(--muted);font-size:1.05rem}
+.enquiry-card input,.enquiry-card select,.enquiry-card textarea{background:#ffffff;color:#141416}
+.welcome-start .btn,.enquiry-card .btn,.pack .btn,.checker-card .btn{color:#ffffff !important}
+</style>
+</body>
 </html>
 
 <script>(function(){document.querySelectorAll('a,button').forEach(function(e){if(/test day/i.test(e.textContent))e.textContent=e.textContent.replace(/£7[24]/g,'£130');});document.querySelectorAll('label').forEach(function(l){if(/calendly|cookie/i.test(l.textContent)&&l.textContent.indexOf('may set cookies')<0)l.insertAdjacentHTML('beforeend',' <span>Using Calendly may set cookies. You can book by WhatsApp instead if you prefer not to use Calendly.</span>');});function show(){if(document.getElementById('lm-cookie'))return;var d=document.createElement('div');d.id='lm-cookie';d.setAttribute('role','region');d.setAttribute('aria-label','Cookie choices');d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#111;color:#fff;padding:14px;border-radius:12px;max-width:640px;margin:auto;font-size:15px;line-height:1.45';d.innerHTML='<strong>Cookies</strong><br>We use essential cookies to run this site. Calendly booking embeds and links may set cookies when you use them. See our <a href="/privacy/" style="color:#ffd54d">privacy and cookie information</a>.<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lm-essential" style="padding:9px 14px;border-radius:8px;border:0;font-weight:700">Essential only</button><button type="button" id="lm-allow" style="padding:9px 14px;border-radius:8px;border:0;background:#d9232e;color:#fff;font-weight:700">Allow Calendly cookies</button></div>';document.body.appendChild(d);document.getElementById('lm-essential').onclick=function(){localStorage.setItem('learnmax-cookie-choice','essential');d.remove();};document.getElementById('lm-allow').onclick=function(){localStorage.setItem('learnmax-cookie-choice','calendly');d.remove();};}if(!localStorage.getItem('learnmax-cookie-choice'))show();var f=document.querySelector('footer');if(f&&!document.getElementById('lm-cookie-settings')){var b=document.createElement('button');b.type='button';b.id='lm-cookie-settings';b.textContent='Cookie settings';b.style.cssText='margin:10px;padding:8px 12px;border-radius:8px;font-weight:700';b.onclick=function(){localStorage.removeItem('learnmax-cookie-choice');show();window.scrollTo(0,document.body.scrollHeight);};f.appendChild(b);}})();</script>
@@ -1564,4 +1590,4 @@
 
 <style>.lm-first-choice,.first-lesson-choice{background:#ffffff!important;color:#17171a!important}.lm-first-choice p,.lm-first-choice strong,.lm-first-choice span,.lm-first-choice h2,.lm-first-choice h3,.lm-first-choice div,.first-lesson-choice p,.first-lesson-choice strong,.first-lesson-choice span,.first-lesson-choice h2,.first-lesson-choice h3,.first-lesson-choice div{color:#17171a!important}.lm-first-choice a,.first-lesson-choice a{color:#ffffff!important}</style><script>(function(){function fix(){document.querySelectorAll('.lm-first-choice,.first-lesson-choice').forEach(function(box){box.style.setProperty('background','#ffffff','important');box.style.setProperty('color','#17171a','important');box.querySelectorAll('p,strong,span,h2,h3,div,li').forEach(function(e){e.style.setProperty('color','#17171a','important')});box.querySelectorAll('a').forEach(function(a){a.style.setProperty('color','#ffffff','important')})})}fix();setTimeout(fix,300);setTimeout(fix,1200)})();</script>
 
-<script>(function(){function big(e){if(!e||e.dataset.lmAdvice2)return;e.dataset.lmAdvice2='1';var s=parseFloat(getComputedStyle(e).fontSize)||16;e.style.setProperty('font-size',(s*2)+'px','important');e.style.setProperty('line-height','1.35','important');e.querySelectorAll('strong,span,em,b,a').forEach(function(c){c.style.setProperty('font-size','1em','important')})}function run(){var cands=[].slice.call(document.querySelectorAll('p,div,span,li')).filter(function(e){var t=e.textContent.trim();return /our advice/i.test(t)&&/package/i.test(t)&&t.length<350&&!e.querySelector('button,h1,h2,h3')&&!e.closest('details,footer,header')});cands.filter(function(e){return !cands.some(function(o){return o!==e&&e.contains(o)})}).forEach(big);document.querySelectorAll('h2,h3,h4').forEach(function(h){if(/our advice/i.test(h.textContent)&&/package/i.test(h.textContent)){var n=h.nextElementSibling;while(n&&n.tagName!=='P')n=n.nextElementSibling;big(n)}})}run();setTimeout(run,300);setTimeout(run,1200)})();</script>
+
