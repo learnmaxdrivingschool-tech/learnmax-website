@@ -1,0 +1,97 @@
+{
+  "name": "LearnMax Driving School",
+  "short_name": "LearnMax",
+  "description": "Automatic driving lessons in Watford (within 10 miles of the test centre) and Pinner with Bonjean; manual lessons in Milton Keynes MK1-MK14 with Amal Francis Xavier. Packages £35/hour. Watford/Pinner first lesson 1 hour £36, then 2-hour lessons £72. Milton Keynes lessons 1.5 hours £55.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#141416",
+  "background_color": "#141416",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book Watford lesson",
+      "short_name": "Watford",
+      "description": "Automatic lessons in Watford - first lesson 1 hour £36, then 2-hour lessons £72",
+      "url": "/watford/",
+      "icons": [
+        {
+          "src": "/favicon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Book Pinner lesson",
+      "short_name": "Pinner",
+      "description": "Automatic lessons in Pinner - first lesson 1 hour £36, then 2-hour lessons £72",
+      "url": "/pinner/",
+      "icons": [
+        {
+          "src": "/favicon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Milton Keynes lessons",
+      "short_name": "Milton Keynes",
+      "description": "Manual lessons with Amal Francis Xavier - 1.5 hours £55",
+      "url": "/milton-keynes/",
+      "icons": [
+        {
+          "src": "/favicon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Enquire on WhatsApp",
+      "short_name": "WhatsApp",
+      "description": "Message Bonjean on WhatsApp 07828 968834 via the enquiry form",
+      "url": "/#enquiry-form",
+      "icons": [
+        {
+          "src": "/favicon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
