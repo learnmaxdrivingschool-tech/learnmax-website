@@ -217,25 +217,6 @@
                 "Milton Keynes"
               ]
             }
-          },
-          {
-            "@type": "Offer",
-            "name": "Manual driving lessons package in Milton Keynes (£35/hour)",
-            "price": "175",
-            "priceCurrency": "GBP",
-            "availability": "https://schema.org/InStock",
-            "url": "https://learnmax.co.uk/milton-keynes/",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Manual driving lessons package in Milton Keynes (5 hours at £35/hour)",
-              "serviceType": "Manual driving lessons",
-              "provider": {
-                "@id": "https://learnmax.co.uk/#business"
-              },
-              "areaServed": [
-                "Milton Keynes"
-              ]
-            }
           }
         ]
       }
@@ -322,7 +303,7 @@
           "name": "How much are lessons?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In Watford and Pinner, your first lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only, pay as you go. In Milton Keynes, manual lessons are £55 for 1.5 hours. Packages are £175 for 5 hours or £350 for 10 hours (£35/hour) in all areas."
+            "text": "In Watford and Pinner, your first lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only, pay as you go. In Milton Keynes, manual lessons are £55 for 1.5 hours. In Watford and Pinner, packages are £175 for 5 hours or £350 for 10 hours (£35/hour)."
           }
         },
         {
@@ -330,7 +311,7 @@
           "name": "Is a package better value than individual lessons?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — that is our advice for most students. Watford and Pinner individual lessons are £36/hour and Milton Keynes lessons are £55 per 1.5 hours, while a package is £35/hour in all areas (£175 for 5 hours, £350 for 10 hours). You can still start with a single lesson first if you prefer."
+            "text": "Yes — that is our advice for most Watford and Pinner students. Watford and Pinner individual lessons are £36/hour, while a Watford/Pinner package is £35/hour (£175 for 5 hours, £350 for 10 hours). Milton Keynes lessons are £55 per 1.5 hours. You can still start with a single lesson first if you prefer."
           }
         },
         {
@@ -346,7 +327,7 @@
           "name": "Do you offer manual driving lessons in Milton Keynes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — in Milton Keynes LearnMax teaches manual lessons only, covering postcodes MK1 to MK14. Individual Milton Keynes lessons are 1.5 hours only at £55 per lesson and packages are £35/hour (£175 for 5 hours or £350 for 10 hours), so a package is better value than paying for individual lessons. Watford and Pinner lessons are automatic. See the Milton Keynes page or message Amal on WhatsApp (07832 729222)."
+            "text": "Yes — in Milton Keynes LearnMax teaches manual lessons only, covering postcodes MK1 to MK14. Milton Keynes lessons are 1.5 hours only at £55 per lesson. Watford and Pinner lessons are automatic. See the Milton Keynes page or message Amal on WhatsApp (07832 729222)."
           }
         },
         {
@@ -866,6 +847,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/learner-driver-holding-the-steering-wheel-during-a-manual-dr-6d6cfbac.jpg" fetchpriority="high">
+<style>
+  /* Smaller Book buttons that always fit within the page */
+  .btn{max-width:100%}
+  nav.main a.nav-book{padding:8px 14px; font-size:.92rem}
+  .btn-book-large{width:100%; max-width:100%; min-height:56px; padding:14px 16px; font-size:1.02rem}
+  .mobile-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .mobile-bar .btn{min-width:0; padding:10px 4px; font-size:.9rem; line-height:1.15; text-align:center}
+  .calendly-grid>*,.packages>*,.areas-grid>*,.form-grid>*{min-width:0}
+  @media (max-width:640px){
+    .btn{padding:12px 16px; font-size:.98rem}
+    .lm-first-choice a,.first-lesson-choice a{display:flex!important; width:100%; max-width:100%; margin:6px 0!important; padding:11px 14px!important; text-align:center}
+    .hero .areas .pill{max-width:100%}
+  }
+</style>
 </head>
 <body>
 
@@ -906,11 +901,11 @@
         <h1>Automatic driving lessons in <span class="hl">Watford &amp; Pinner</span>, manual lessons in <span class="hl">Milton Keynes</span></h1>
         <p class="lead">Welcome to LearnMax Driving School. We don’t just teach you to pass a test — we build the skill, confidence and knowledge you need to drive safely for life. Our fully qualified, DVSA-approved instructors bring expert test-route knowledge of their local areas, so you practise the routes and junctions you’re likely to meet on test day and feel properly prepared. Our client-centred teaching is built around you: your goals, your learning style, and your pace. You’ll understand the road, make good decisions, and grow in confidence lesson by lesson, with a clear progress plan and honest feedback after every drive. We offer automatic lessons in Watford and Pinner, and manual lessons in Milton Keynes.</p>
         <div class="price-line">
-          <span class="from">Best value packages</span>
+          <span class="from">Watford &amp; Pinner packages</span>
           <span class="amount">£35</span>
-          <span class="per">per hour in all areas · Watford &amp; Pinner individual lessons £36/hour · Milton Keynes £55 per 1.5-hour lesson</span>
+          <span class="per">per hour in Watford &amp; Pinner · individual lessons £36/hour · Milton Keynes £55 per 1.5-hour lesson</span>
         </div>
-        <p class="value-note"><strong>Our advice: choose a package and pay less for every hour.</strong>
+        <p class="value-note"><strong>Our advice in Watford &amp; Pinner: choose a package and pay less for every hour.</strong>
           5 hours for £175 <span class="save">(save £5)</span> or 10 hours for £350 <span class="save">(save £10)</span>
           compared with paying £36/hour lesson by lesson.</p>
         <div class="hero-reviews">
@@ -929,7 +924,7 @@
         </ul>
         <div class="welcome-start">
           <h2>New here? Start in the way that suits you</h2>
-          <p>In Watford (within 10 miles of the test centre) and Pinner (within 6.5 miles), your first automatic lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only. In Milton Keynes (MK1–MK14), manual lessons are 1.5 hours (£55). Packages are £35/hour in all areas, test-day car hire is £130 including an hour of practice before your test, and no payment is taken online. Bonjean is rated 5.0 from 27 Google reviews for his Watford and Pinner lessons.</p>
+          <p>In Watford (within 10 miles of the test centre) and Pinner (within 6.5 miles), your first automatic lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only. In Milton Keynes (MK1–MK14), manual lessons are 1.5 hours (£55). Watford and Pinner packages are £35/hour, test-day car hire is £130 including an hour of practice before your test, and no payment is taken online. Bonjean is rated 5.0 from 27 Google reviews for his Watford and Pinner lessons.</p>
           <p>Not sure where to begin? Ask us to get back to you, or message us and we’ll talk it through.</p>
           <div class="welcome-ctas">
             <a class="btn btn-red" href="#enquiry-form">Ask us to get back to you</a>
@@ -950,7 +945,7 @@
         </div>
         <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="Chat to LearnMax on WhatsApp, 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> Chat on WhatsApp now</a>
       </div>
-      <p class="enquiry-tip"><strong>Best value:</strong> a package works out at £35/hour in all areas. In Watford and Pinner that saves £5 on 5 hours (£175 instead of £180 at £36/hour) or £10 on 10 hours (£350 instead of £360); in Milton Keynes, individual lessons are £55 per 1.5 hours, so a package is better value than paying per lesson.</p>
+      <p class="enquiry-tip"><strong>Best value in Watford &amp; Pinner:</strong> a package works out at £35/hour, saving £5 on 5 hours (£175 instead of £180 at £36/hour) or £10 on 10 hours (£350 instead of £360). Milton Keynes lessons are £55 per 1.5 hours.</p>
       <form id="enquiry-form" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -980,8 +975,8 @@
               <option>Watford/Pinner first lesson, 1 hour — £36</option>
               <option>Watford/Pinner lesson, 2 hours — £72</option>
               <option>Milton Keynes manual lesson, 1.5 hours — £55</option>
-              <option>5 hour package — £175 (best value, save £5)</option>
-              <option>10 hour package — £350 (best value, save £10)</option>
+              <option>Watford/Pinner 5 hour package — £175 (best value, save £5)</option>
+              <option>Watford/Pinner 10 hour package — £350 (best value, save £10)</option>
               <option>Driving test car hire incl. 1-hour training before test — £130</option>
               <option>Just asking a question</option>
             </select>
@@ -1051,8 +1046,8 @@
         <p>Automatic lessons in Watford &amp; Pinner and manual lessons in Milton Keynes, with no hidden extras — what you see here is what you pay.</p>
       </div>
       <div class="pack-advice">
-        <h3>Our advice: packages are better value</h3>
-        <p>Watford &amp; Pinner individual lessons are <strong>£36/hour</strong> and Milton Keynes lessons are <strong>£55 per 1.5 hours</strong>, but a package is only <strong>£35/hour in all areas</strong> — in Watford and Pinner you save <strong>£5 on 5 hours</strong> and <strong>£10 on 10 hours</strong>, and in Milton Keynes a package is better value than paying £55 per 1.5-hour lesson. Single lessons are still there if you want to try one first.</p>
+        <h3>Our advice: Watford &amp; Pinner packages are better value</h3>
+        <p>Watford &amp; Pinner individual lessons are <strong>£36/hour</strong>, but a Watford/Pinner package is only <strong>£35/hour</strong> — you save <strong>£5 on 5 hours</strong> and <strong>£10 on 10 hours</strong>. Milton Keynes lessons are <strong>£55 per 1.5 hours</strong>. Single lessons are still there if you want to try one first.</p>
       </div>
       <div class="packages">
         <article class="pack">
@@ -1068,12 +1063,12 @@
         </article>
         <article class="pack featured">
           <span class="tag">★ Recommended · Best value · £35/hour</span>
-          <h3>Lesson packages</h3>
+          <h3>Watford &amp; Pinner lesson packages</h3>
           <ul>
             <li><span class="what">5-hour package<small><span class="was">£180</span> at £36/hour · <span class="save">you save £5</span></small></span><span class="cost">£175</span></li>
             <li><span class="what">10-hour package<small><span class="was">£360</span> at £36/hour · <span class="save">you save £10</span></small></span><span class="cost">£350</span></li>
           </ul>
-          <p class="note">Both packages work out at £35/hour — £1 less every hour than individual lessons. No payment is taken online — LearnMax confirms payment details with you before your first package lesson, then you book lessons at times that suit you.</p>
+          <p class="note">Both Watford/Pinner packages work out at £35/hour — £1 less every hour than individual lessons. No payment is taken online — LearnMax confirms payment details with you before your first package lesson, then you book lessons at times that suit you.</p>
           <div class="spacer"></div>
           <a class="btn btn-red" href="#enquiry-form" rel="noopener">Ask about a package</a>
         </article>
@@ -1382,11 +1377,11 @@
         </details>
         <details>
           <summary>How much are lessons?</summary>
-          <p>In Watford and Pinner, your first lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only, pay as you go. In Milton Keynes, manual lessons are £55 for 1.5 hours. Packages are £175 for 5 hours or £350 for 10 hours (£35/hour) in all areas.</p>
+          <p>In Watford and Pinner, your first lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only, pay as you go. In Milton Keynes, manual lessons are £55 for 1.5 hours. In Watford and Pinner, packages are £175 for 5 hours or £350 for 10 hours (£35/hour).</p>
         </details>
         <details>
           <summary>Is a package better value than individual lessons?</summary>
-          <p>Yes — that’s our advice for most students. Watford and Pinner individual lessons are £36/hour and Milton Keynes lessons are £55 per 1.5 hours, while a package is £35/hour in all areas. A 5-hour package is <strong>£175 instead of £180 (save £5)</strong> and a 10-hour package is <strong>£350 instead of £360 (save £10)</strong>. You can still start with a single lesson first if you prefer, then move to a package when you’re ready. <a href="#packages">See lesson packages</a> or message Bonjean on WhatsApp to arrange one.</p>
+          <p>Yes — that’s our advice for most Watford and Pinner students. Watford and Pinner individual lessons are £36/hour, while a Watford/Pinner package is £35/hour. Milton Keynes lessons are £55 per 1.5 hours. A 5-hour package is <strong>£175 instead of £180 (save £5)</strong> and a 10-hour package is <strong>£350 instead of £360 (save £10)</strong>. You can still start with a single lesson first if you prefer, then move to a package when you’re ready. <a href="#packages">See lesson packages</a> or message Bonjean on WhatsApp to arrange one.</p>
         </details>
         <details>
           <summary>Can I use the LearnMax car for my driving test?</summary>
@@ -1394,7 +1389,7 @@
         </details>
         <details>
           <summary>Do you offer manual driving lessons in Milton Keynes?</summary>
-          <p>Yes — in Milton Keynes LearnMax teaches <strong>manual lessons only</strong>, covering postcodes <strong>MK1 to MK14</strong>. Individual Milton Keynes lessons are 1.5 hours only at £55 per lesson and packages are £35/hour (£175 for 5 hours or £350 for 10 hours), so a package is better value than paying for individual lessons. Watford and Pinner lessons are automatic. See our <a href="/milton-keynes/">Milton Keynes lessons</a> <a class="btn btn-navy" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Book Milton Keynes lesson — 1.5 hours £55</a> <a class="btn btn-red" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes first lesson — 1.5 hours, £55</a> or message Amal on <a href="https://wa.me/447832729222?text=Hi%20Amal%2C%20I%27d%20like%20manual%20driving%20lessons%20in%20Milton%20Keynes." target="_blank" rel="noopener">WhatsApp (07832 729222)</a>.</p>
+          <p>Yes — in Milton Keynes LearnMax teaches <strong>manual lessons only</strong>, covering postcodes <strong>MK1 to MK14</strong>. Milton Keynes lessons are 1.5 hours only at £55 per lesson. Watford and Pinner lessons are automatic. See our <a href="/milton-keynes/">Milton Keynes lessons</a> <a class="btn btn-navy" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Book Milton Keynes lesson — 1.5 hours £55</a> <a class="btn btn-red" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes first lesson — 1.5 hours, £55</a> or message Amal on <a href="https://wa.me/447832729222?text=Hi%20Amal%2C%20I%27d%20like%20manual%20driving%20lessons%20in%20Milton%20Keynes." target="_blank" rel="noopener">WhatsApp (07832 729222)</a>.</p>
         </details>
         <details>
           <summary>How do I book, pay or rearrange?</summary>
