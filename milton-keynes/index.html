@@ -355,6 +355,7 @@
   img{max-width:100%; display:block}
   .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
   section{scroll-margin-top:100px}
+  #calendly,#choose-area{scroll-margin-top:104px}
 
   /* Header */
   header{
@@ -404,15 +405,35 @@
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% center}
   .hero::after{content:""; position:absolute; inset:0;
     background:linear-gradient(90deg, rgba(12,12,14,.94) 0%, rgba(12,12,14,.86) 46%, rgba(12,12,14,.35) 78%, rgba(12,12,14,.15) 100%)}
-  /* Animated road centre-line dashes behind hero wording (CSS only) */
-  .hero::before{content:""; position:absolute; left:-10%; right:-10%; bottom:9%; height:7px; z-index:1;
-    transform:rotate(-3deg); pointer-events:none; opacity:.55;
-    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 38px, transparent 38px 72px);
-    background-size:72px 100%; background-repeat:repeat-x;
-    filter:drop-shadow(0 0 6px rgba(255,64,72,.55));
-    animation:lm-road-dashes 2.8s linear infinite}
-  @keyframes lm-road-dashes{from{background-position-x:0}to{background-position-x:-72px}}
+  /* Animated road centre-line dashes across the whole hero, behind the
+     wording (CSS only). Four bright lanes so the movement is clearly
+     visible behind the pills/headings, not just at the bottom edge.
+     z-index:1 sits above the dark photo overlay (.hero::after) and
+     below the text (.hero-in z-index:2). */
+  .hero::before{content:""; position:absolute; inset:-12% -6%; z-index:1;
+    transform:rotate(-3deg); pointer-events:none; opacity:.95;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,89,97,.95) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 56px, transparent 56px 104px);
+    background-size:104px 11px,104px 7px,104px 11px,104px 9px;
+    background-position:0 14%,52px 38%,0 62%,52px 86%;
+    background-repeat:repeat-x;
+    filter:drop-shadow(0 0 8px rgba(255,64,72,.75));
+    animation:lm-road-dashes 1.8s linear infinite}
+  @keyframes lm-road-dashes{
+    from{background-position:0 14%,52px 38%,0 62%,52px 86%}
+    to{background-position:-104px 14%,-52px 38%,-104px 62%,-52px 86%}}
   @media (prefers-reduced-motion: reduce){.hero::before{animation:none} a.pill{transition:none}}
+  /* Headings on dark sections: real white, bold, high contrast.
+     Headings on white/light cards are untouched and stay dark. */
+  .hero h1,.hero h2,.hero h3,.area-card h2,.area-card h3,
+  .rating-band h2,.rating-band h3,.final h2,.final h3,
+  .calendly-info h2,.calendly-info h3,footer h2,footer h3{
+    color:#ffffff; font-weight:900}
+  .hero h1{text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+  .hero .hero-in p.lead{color:#ffffff; text-shadow:0 1px 10px rgba(0,0,0,.9)}
 
   .hero-in{position:relative; z-index:2; padding:64px 0 56px; max-width:660px}
   .hero .areas{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
