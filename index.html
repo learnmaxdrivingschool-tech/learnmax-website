@@ -420,6 +420,8 @@
   nav.main{display:flex; gap:4px; margin-left:auto}
   nav.main a{text-decoration:none; font-weight:600; font-size:.95rem; padding:10px 12px; border-radius:10px; min-height:40px; display:inline-flex; align-items:center}
   nav.main a:hover{background:var(--surface-2)}
+  nav.main a.nav-book{background:#d9232e; color:#ffffff; font-weight:800}
+  nav.main a.nav-book:hover{background:#b81b25; color:#ffffff}
   @media (max-width:1100px){ nav.main a{padding:10px 9px} }
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -428,8 +430,8 @@
     text-decoration:none; transition:transform .15s ease, background .15s ease;
   }
   .btn:hover{transform:translateY(-1px)}
-  .btn-red{background:var(--red); color:#fff}
-  .btn-red:hover{background:var(--red-dark)}
+  .btn-red{background:#d9232e!important; color:#ffffff!important; font-weight:800}
+  .btn-red:hover{background:#b81b25!important; color:#ffffff!important}
   .btn-navy{background:var(--navy-2); color:#fff}
   .btn-wa{background:var(--green); color:#fff}
   .btn-ghost{background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,255,255,.65)}
@@ -879,7 +881,7 @@
       <a href="#areas">Areas</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
-      <a href="#choose-area" rel="noopener">Book a lesson</a>
+      <a class="nav-book" href="#choose-area" rel="noopener">Book a lesson</a>
     </nav>
     <a class="header-phone" href="tel:+447828968834">Call 07828 968834</a>
     <a class="btn btn-wa header-call" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> WhatsApp us</a>
@@ -1062,7 +1064,7 @@
           </ul>
           <p class="note">Start with one lesson and see how it feels before committing to more.</p>
           <div class="spacer"></div>
-          <a class="btn btn-navy" href="#choose-area" rel="noopener">Book a lesson</a>
+          <a class="btn btn-red" href="#choose-area" rel="noopener">Book a lesson</a>
         </article>
         <article class="pack featured">
           <span class="tag">★ Recommended · Best value · £35/hour</span>
