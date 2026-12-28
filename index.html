@@ -445,6 +445,12 @@
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.7rem); font-weight:900; letter-spacing:-.02em}
   .hero h1 .hl{color:#ff4048}
   .hero p.lead{font-size:1.16rem; margin:18px 0 0; color:#ececee; max-width:34em}
+  .welcome-start{margin:22px 0 0; max-width:36em; background:rgba(255,255,255,.96); color:#17171a;
+    border-radius:14px; border-top:5px solid var(--red); padding:16px 18px}
+  .welcome-start h2{font-size:1.25rem; font-weight:900}
+  .welcome-start p{margin:8px 0 0; font-size:1rem; line-height:1.5}
+  .welcome-start .welcome-ctas{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  @media (max-width:640px){ .welcome-start .welcome-ctas .btn{flex:1 1 100%} }
   .price-line{display:flex; align-items:baseline; gap:10px; margin:24px 0 4px; flex-wrap:wrap}
   .price-line .from{font-weight:600; color:#d8d8dc}
   .price-line .amount{font-family:"Archivo",sans-serif; font-weight:900; font-size:2.5rem; line-height:1}
@@ -855,7 +861,7 @@
           <a class="pill" href="/milton-keynes/" style="text-decoration:none"><span class="dot"></span> <span style="font-size:2em;line-height:1.05;font-weight:800">Milton Keynes</span> · manual MK1–MK14</a>
         </div>
         <h1>Automatic driving lessons in <span class="hl">Watford &amp; Pinner</span>, manual lessons in <span class="hl">Milton Keynes</span></h1>
-        <p class="lead">Learn to drive with calm, patient coaching at your pace. Bonjean teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.</p>
+        <p class="lead">Welcome to LearnMax Driving School. Learn to drive with calm, patient coaching at your pace — and know exactly who will teach you. Bonjean, a fully qualified DVSA-approved instructor, teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.</p>
         <div class="price-line">
           <span class="from">Best value packages</span>
           <span class="amount">£35</span>
@@ -878,6 +884,15 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#37d67a"/><path d="M12 6v6l4 2" stroke="#08351b" stroke-width="2.2" stroke-linecap="round"/></svg> Lesson times subject to booking calendar</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" fill="#37d67a"/><circle cx="12" cy="10" r="2.6" fill="#08351b"/></svg> Pickup from home, work or college</li>
         </ul>
+        <div class="welcome-start">
+          <h2>New here? Start in the way that suits you</h2>
+          <p>In Watford (within 10 miles of the test centre) and Pinner (within 5 miles), your first automatic lesson can be 1 hour (£36) or 2 hours (£72); after your first lesson, all lessons are 2 hours only. In Milton Keynes (MK1–MK14), manual lessons are 1.5 hours (£55). Packages are £35/hour in all areas, test-day car hire is £130 including an hour of practice before your test, and no payment is taken online. Bonjean is rated 5.0 from 27 Google reviews for his Watford and Pinner lessons.</p>
+          <p>Not sure where to begin? Ask us to get back to you, or message us and we’ll talk it through.</p>
+          <div class="welcome-ctas">
+            <a class="btn btn-red" href="#book">Ask us to get back to you</a>
+            <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20driving%20lessons." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834">WhatsApp us</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1595,7 +1610,7 @@
 
 <script>(function(){function c(s){s=s.replace(/\(CP House, Otterspool Way, Watford\s*/g,'').replace(/\(221 Tolcarne Drive, Pinner\s*/g,'').replace(/\(Block 4, Government Buildings,[^)]*Bletchley\s*/g,'').replace(/\b(CP House|Otterspool Way|221 Tolcarne Drive|Tolcarne Drive|Wilton Hostel|Wilton Avenue|Block 4, Government Buildings)\b,?\s*/g,'').replace(/\b(WD25 8HU|HA5 2DZ|MK3 6DH)\b/g,'').replace(/\(\s*\)/g,'').replace(/test centre at\s*,/g,'test centre,').replace(/test centre at\s*—/g,'test centre —').replace(/test centre on so/g,'test centre so').replace(/\s+,/g,',').replace(/\s{2,}/g,' ');if(/^\s*\)/.test(s))s=s.replace(/^\s*\)\s*/,' ');return s;}function w(n){if(n.nodeType===3){var v=c(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}else if(n.nodeType===1&&!/SCRIPT|STYLE/.test(n.tagName)){for(var i=0;i<n.childNodes.length;i++)w(n.childNodes[i]);}}function r(){w(document.body);document.querySelectorAll('.postcode').forEach(function(e){var t=c(e.textContent).trim();if(!t||/^Centre:?$/i.test(t))e.remove();});document.querySelectorAll('input[placeholder]').forEach(function(i){if(/WD25 8HU|HA5 2DZ|MK3 6DH/.test(i.placeholder))i.placeholder='Enter your full postcode';});}r();new MutationObserver(r).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
 
-<script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0]||document.querySelector('main p');if(p)p.textContent='Learn to drive with calm, patient coaching at your pace. Bonjean teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.';})();</script>
+<script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0]||document.querySelector('main p');if(p)p.textContent='Welcome to LearnMax Driving School. Learn to drive with calm, patient coaching at your pace — and know exactly who will teach you. Bonjean, a fully qualified DVSA-approved instructor, teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.';})();</script>
 
 <script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0];if(p&&p.textContent.indexOf('test-route knowledge')===-1)p.textContent+=' Your instructor shares practical test-route knowledge for your area — the kinds of roads, junctions and roundabouts commonly used around your local test centre — so you can practise the skills test day demands, without relying on memorising an exact route.';})();</script>
 
@@ -1609,7 +1624,7 @@
 
 <style>.calendly-steps li{display:block!important;position:relative;padding-left:52px!important}.calendly-steps li .num{position:absolute;left:0;top:0}.calendly-steps li strong,.calendly-steps li span{display:block;width:100%!important;max-width:100%!important}@media(max-width:900px){.calendly-grid{grid-template-columns:1fr!important}.calendly-info{width:100%!important;max-width:100%!important}}</style>
 
-<script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0];if(p)p.textContent='Learn to drive with calm, patient coaching at your pace. Bonjean teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.';})();</script>
+<script>(function(){var ps=Array.prototype.slice.call(document.querySelectorAll('.hero p'));var p=ps.filter(function(x){return x.textContent.trim().length>80;})[0];if(p)p.textContent='Welcome to LearnMax Driving School. Learn to drive with calm, patient coaching at your pace — and know exactly who will teach you. Bonjean, a fully qualified DVSA-approved instructor, teaches automatic lessons in Watford and Pinner, and Amal Francis Xavier teaches manual lessons in Milton Keynes. You’ll build real confidence on local roads, roundabouts and junctions, with a clear progress plan and honest feedback after every lesson. Your instructor’s knowledge of the local test routes and tricky junctions will help you feel better prepared on test day.';})();</script>
 
 <style>.calendly-steps li .num{width:38px!important;height:38px!important;max-width:38px!important;display:flex!important;align-items:center;justify-content:center}</style>
 </style>
