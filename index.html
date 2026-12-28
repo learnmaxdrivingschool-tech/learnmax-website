@@ -392,6 +392,7 @@
   img{max-width:100%; display:block}
   .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
   section{scroll-margin-top:100px}
+  #calendly,#choose-area{scroll-margin-top:104px}
   #book,#enquiry-form{scroll-margin-top:104px}
 
   /* Header */
@@ -442,15 +443,35 @@
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% center}
   .hero::after{content:""; position:absolute; inset:0;
     background:linear-gradient(90deg, rgba(12,12,14,.94) 0%, rgba(12,12,14,.86) 46%, rgba(12,12,14,.35) 78%, rgba(12,12,14,.15) 100%)}
-  /* Animated road centre-line dashes behind hero wording (CSS only) */
-  .hero::before{content:""; position:absolute; left:-10%; right:-10%; bottom:9%; height:7px; z-index:1;
-    transform:rotate(-3deg); pointer-events:none; opacity:.55;
-    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 38px, transparent 38px 72px);
-    background-size:72px 100%; background-repeat:repeat-x;
-    filter:drop-shadow(0 0 6px rgba(255,64,72,.55));
-    animation:lm-road-dashes 2.8s linear infinite}
-  @keyframes lm-road-dashes{from{background-position-x:0}to{background-position-x:-72px}}
+  /* Animated road centre-line dashes across the whole hero, behind the
+     wording (CSS only). Four bright lanes so the movement is clearly
+     visible behind the pills/headings, not just at the bottom edge.
+     z-index:1 sits above the dark photo overlay (.hero::after) and
+     below the text (.hero-in z-index:2). */
+  .hero::before{content:""; position:absolute; inset:-12% -6%; z-index:1;
+    transform:rotate(-3deg); pointer-events:none; opacity:.95;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,89,97,.95) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 56px, transparent 56px 104px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 56px, transparent 56px 104px);
+    background-size:104px 11px,104px 7px,104px 11px,104px 9px;
+    background-position:0 14%,52px 38%,0 62%,52px 86%;
+    background-repeat:repeat-x;
+    filter:drop-shadow(0 0 8px rgba(255,64,72,.75));
+    animation:lm-road-dashes 1.8s linear infinite}
+  @keyframes lm-road-dashes{
+    from{background-position:0 14%,52px 38%,0 62%,52px 86%}
+    to{background-position:-104px 14%,-52px 38%,-104px 62%,-52px 86%}}
   @media (prefers-reduced-motion: reduce){.hero::before{animation:none} a.pill{transition:none}}
+  /* Headings on dark sections: real white, bold, high contrast.
+     Headings on white/light cards are untouched and stay dark. */
+  .hero h1,.hero h2,.hero h3,.area-card h2,.area-card h3,
+  .rating-band h2,.rating-band h3,.final h2,.final h3,
+  .calendly-info h2,.calendly-info h3,footer h2,footer h3{
+    color:#ffffff; font-weight:900}
+  .hero h1{text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+  .hero .hero-in p.lead{color:#ffffff; text-shadow:0 1px 10px rgba(0,0,0,.9)}
 
   .hero-in{position:relative; z-index:2; padding:64px 0 56px; max-width:660px}
   .hero .areas{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
@@ -858,7 +879,7 @@
       <a href="#areas">Areas</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
-      <a href="#calendly" rel="noopener">Book a lesson</a>
+      <a href="#choose-area" rel="noopener">Book a lesson</a>
     </nav>
     <a class="header-phone" href="tel:+447828968834">Call 07828 968834</a>
     <a class="btn btn-wa header-call" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> WhatsApp us</a>
@@ -896,7 +917,7 @@
         </div>
         <div class="hero-ctas">
           <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> WhatsApp Bonjean</a>
-          <a class="btn btn-red" href="#calendly" rel="noopener">Book a lesson</a>
+          <a class="btn btn-red" href="#choose-area" rel="noopener">Book a lesson</a>
           <a class="btn btn-ghost" href="tel:+447828968834">Call 07828 968834</a>
         </div>
         <ul class="trust">
@@ -1008,9 +1029,9 @@
         <div class="calendly-embed">
           <div class="calendly-direct">
             <p>Tap below to choose your date and time on Calendly — it opens in a new tab, so nothing can block your booking.</p>
-            <a class="btn btn-red" href="#calendly" rel="noopener">Choose your area and lesson below &rarr;</a>
+            <a class="btn btn-red" href="#choose-area" rel="noopener">Choose your area and lesson below &rarr;</a>
           </div>
-          <div class="first-lesson-choice" style="display:grid;gap:12px;margin:16px 0"><h3>First lesson? Choose your area</h3><p>New to LearnMax? In Watford and Pinner, your first lesson can be 1 or 2 hours; after your first lesson, all lessons are 2 hours only. Milton Keynes lessons are 1.5 hours only at £55:</p><a class="btn btn-red" href="https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-first-lesson" target="_blank" rel="noopener">Watford first lesson — choose 1 or 2 hours</a><a class="btn btn-navy" href="https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-lesson-2-hours" target="_blank" rel="noopener">Book 2-hour Watford lesson — £72</a><a class="btn btn-red" href="https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-first-lesson" target="_blank" rel="noopener">Pinner first lesson — choose 1 or 2 hours</a><a class="btn btn-navy" href="https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-lesson-2-hours" target="_blank" rel="noopener">Book 2-hour Pinner lesson — £72</a><a class="btn btn-red" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes first lesson - 1.5 hours, £55</a><a class="btn btn-navy" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes regular lesson – 1.5 hours, £55</a></div>
+          <div class="first-lesson-choice" id="choose-area" style="display:grid;gap:12px;margin:16px 0"><h3>First lesson? Choose your area</h3><p>New to LearnMax? In Watford and Pinner, your first lesson can be 1 or 2 hours; after your first lesson, all lessons are 2 hours only. Milton Keynes lessons are 1.5 hours only at £55:</p><a class="btn btn-red" href="https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-first-lesson" target="_blank" rel="noopener">Watford first lesson — choose 1 or 2 hours</a><a class="btn btn-navy" href="https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-lesson-2-hours" target="_blank" rel="noopener">Book 2-hour Watford lesson — £72</a><a class="btn btn-red" href="https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-first-lesson" target="_blank" rel="noopener">Pinner first lesson — choose 1 or 2 hours</a><a class="btn btn-navy" href="https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-lesson-2-hours" target="_blank" rel="noopener">Book 2-hour Pinner lesson — £72</a><a class="btn btn-red" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes first lesson - 1.5 hours, £55</a><a class="btn btn-navy" href="https://calendly.com/autogearsmk/2" target="_blank" rel="noopener">Milton Keynes regular lesson – 1.5 hours, £55</a></div>
           <div class="calendly-fallback">
             <span>Calendar above not loading?</span>
             <a href="#calendly" rel="noopener">Open the Calendly booking page &rarr;</a>
@@ -1041,7 +1062,7 @@
           </ul>
           <p class="note">Start with one lesson and see how it feels before committing to more.</p>
           <div class="spacer"></div>
-          <a class="btn btn-navy" href="#calendly" rel="noopener">Book a lesson</a>
+          <a class="btn btn-navy" href="#choose-area" rel="noopener">Book a lesson</a>
         </article>
         <article class="pack featured">
           <span class="tag">★ Recommended · Best value · £35/hour</span>
@@ -1384,7 +1405,7 @@
         <p>Join learners across Watford &amp; Pinner (automatic) and Milton Keynes (manual) building real confidence behind the wheel. For the best value, choose a package at £35/hour instead of £36/hour for individual lessons. Lesson times are subject to the booking calendar — WhatsApp Bonjean for other times and the fastest reply. Manual lessons are available in <a href="/milton-keynes/" style="color:#fff;font-weight:800">Milton Keynes (MK1–MK14)</a> as 1.5-hour lessons at £55, packages £35/hour.</p>
         <div class="hero-ctas">
           <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> WhatsApp Bonjean</a>
-          <a class="btn btn-red" href="#calendly" rel="noopener">Book a lesson</a>
+          <a class="btn btn-red" href="#choose-area" rel="noopener">Book a lesson</a>
           <a class="btn btn-ghost" href="tel:+447828968834">Call 07828 968834</a>
         </div>
       </div>
@@ -1450,7 +1471,7 @@
 <div class="mobile-bar" aria-label="Quick contact">
   <a class="btn btn-wa" href="https://wa.me/447828968834?text=Hi%20Bonjean%2C%20I%27d%20like%20to%20ask%20about%20automatic%20driving%20lessons%20in%20Watford%20%2F%20Pinner." target="_blank" rel="noopener" aria-label="WhatsApp LearnMax on 07828 968834"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="#fff"/><g transform="translate(6.1 6.1) scale(0.49)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0e7a3d"/></g></svg> WhatsApp</a>
   <a class="btn btn-navy" href="tel:+447828968834">Call</a>
-  <a class="btn btn-red" href="#calendly" style="pointer-events:auto;position:relative;z-index:999">Book</a>
+  <a class="btn btn-red" href="#choose-area" style="pointer-events:auto;position:relative;z-index:999">Book</a>
 </div>
 
 <script>
@@ -1637,7 +1658,7 @@
 
 <script>(function(){var h=document.querySelector('.hero')||document.querySelector('main');if(!h)return;h.querySelectorAll('a,span,li').forEach(function(e){var t=e.textContent.trim();if(t.length<70&&e.children.length<=1&&!/Manual lessons only/i.test(t)&&/^(Within \d+ miles of .+ test centre|.*MK1[–-]MK14.*)$/i.test(t))e.remove();});var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/\s*·?\s*MK1[–-]MK14/g,'').replace(/Within \d+ miles of [^·]+test centre\s*·?/gi,'');}})();</script>
 
-<script>(function(){var urls={Watford:'https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-lesson-2-hours',Pinner:'https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-lesson-2-hours','Milton Keynes':'https://calendly.com/autogearsmk/2'};var def='Watford';function fix(){document.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();var href=a.getAttribute('href')||'';if(/open full calendly|see all/i.test(t)){a.remove();return;}if(/first-lesson/.test(href))return;if(/calendly\.com\/learnmaxdrivingschool\/.+/.test(href))return;var bad=href==='#calendly'||/^https:\/\/calendly\.com\/learnmaxdrivingschool\/?$/.test(href);var generic=/^(Book a lesson|Book lesson|Book lesson on Calendly|Book on Calendly|Book a 2-hour lesson|Book 2-hour lesson|Book now|Book)( — £\d+)?$/i.test(t);if(!bad&&!generic)return;if(!/book/i.test(t))return;var res=a.closest('[id*=result],[class*=result],.area-card,article,section');var ctx=res?res.textContent:'';var areas=['Watford','Pinner','Milton Keynes'].filter(function(x){return ctx.indexOf(x)>-1});if(areas.length!==1){if(href!=='#calendly')a.href='#calendly';if(a.hasAttribute('target'))a.removeAttribute('target');if(t!=='Book a lesson')a.textContent='Book a lesson';return;}var area=areas[0];a.href=urls[area];a.target='_blank';a.rel='noopener';a.textContent=area==='Milton Keynes'?'Book Milton Keynes lesson — 1.5 hours £55':'Book '+area+' lesson';});}fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});})();</script>
+<script>(function(){var urls={Watford:'https://calendly.com/learnmaxdrivingschool/learnmax-watford-automatic-lesson-2-hours',Pinner:'https://calendly.com/learnmaxdrivingschool/learnmax-pinner-automatic-lesson-2-hours','Milton Keynes':'https://calendly.com/autogearsmk/2'};var def='Watford';function fix(){document.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();var href=a.getAttribute('href')||'';if(/open full calendly|see all/i.test(t)){a.remove();return;}if(/first-lesson/.test(href))return;if(/calendly\.com\/learnmaxdrivingschool\/.+/.test(href))return;var bad=href==='#calendly'||href==='#choose-area'||/^https:\/\/calendly\.com\/learnmaxdrivingschool\/?$/.test(href);var generic=/^(Book a lesson|Book lesson|Book lesson on Calendly|Book on Calendly|Book a 2-hour lesson|Book 2-hour lesson|Book now|Book)( — £\d+)?$/i.test(t);if(!bad&&!generic)return;if(!/book/i.test(t))return;var res=a.closest('[id*=result],[class*=result],.area-card,article,section');var ctx=res?res.textContent:'';var areas=['Watford','Pinner','Milton Keynes'].filter(function(x){return ctx.indexOf(x)>-1});if(areas.length!==1){if(href!=='#choose-area')a.href='#choose-area';if(a.hasAttribute('target'))a.removeAttribute('target');if(t!=='Book a lesson')a.textContent='Book a lesson';return;}var area=areas[0];a.href=urls[area];a.target='_blank';a.rel='noopener';a.textContent=area==='Milton Keynes'?'Book Milton Keynes lesson — 1.5 hours £55':'Book '+area+' lesson';});}fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});})();</script>
 
 <style>@media(max-width:760px){.lm-fullwidth{width:100%!important;max-width:100%!important;grid-column:1/-1!important;flex:1 1 100%!important;float:none!important}.lm-stack{display:block!important;grid-template-columns:1fr!important;flex-direction:column!important}.calendly-info,.calendly-info p,.calendly-info li{width:100%!important;max-width:100%!important}}</style><script>(function(){function fix(){if(window.innerWidth>760)return;document.querySelectorAll('p,li').forEach(function(el){var t=el.textContent.trim();var narrow=el.offsetWidth>0&&el.offsetWidth<window.innerWidth*0.6;if(/Calendly reserves/i.test(t)||(t.length>90&&narrow)){el.classList.add('lm-fullwidth');var a=el.parentElement;for(var i=0;i<4&&a;i++){var d=getComputedStyle(a).display;if(d==='grid'||d==='flex')a.classList.add('lm-stack');a=a.parentElement;}}});}fix();window.addEventListener('resize',fix);setTimeout(fix,500);})();</script>
 
